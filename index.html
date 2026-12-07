@@ -48,7 +48,10 @@ button:disabled{opacity:.4;cursor:default}
 .wm b::after{content:"";position:absolute;left:1px;right:2px;bottom:0;height:5px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--rope) 0 9px,#fff 9px 14px)}
 .wm i{font-style:normal;font-weight:800;color:transparent;-webkit-text-stroke:1.6px #fff;padding-bottom:7px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-.sub{opacity:.92;font-size:15px}
+.sub{opacity:.92;font-size:15px;margin-top:6px}
+.statsBtn{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;font-weight:700;font-size:15px}
+.statsBtn svg{width:18px;height:18px;fill:currentColor}
+.statsBtn[aria-pressed=true]{background:#fff;color:var(--deep)}
 .wnav{display:flex;align-items:center;gap:8px;margin-top:14px}
 .wnav button{width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:22px;line-height:1}
 .wnav .lbl{flex:1;text-align:center;font:700 20px "Barlow Condensed",sans-serif}
@@ -76,8 +79,9 @@ button:disabled{opacity:.4;cursor:default}
 <header class="top">
   <div class="row">
     <div class="brand"><img src="icon-180.png" alt=""><h1 aria-label="Swim Build"><span class="wm" aria-hidden="true"><b>SWIM</b><i>BUILD</i></span></h1></div>
-    <div class="sub" id="weekInfo">Strength Mon · Wed · Fri, swim Tue · Thu · Sun</div>
+    <button type="button" class="statsBtn" id="statsBtn" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="12" width="4" height="9" rx="1"/><rect x="10" y="7" width="4" height="14" rx="1"/><rect x="17" y="3" width="4" height="18" rx="1"/></svg>Stats</button>
   </div>
+  <div class="sub" id="weekInfo">Strength Mon · Wed · Fri, swim Tue · Thu · Sun</div>
   <div class="wnav">
     <button type="button" id="prevW" aria-label="Previous week">‹</button>
     <div class="lbl" id="wLbl">This week<small>7–13 Dec</small></div>
@@ -89,7 +93,6 @@ button:disabled{opacity:.4;cursor:default}
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="tabS" aria-selected="true" type="button">Strength</button>
     <button class="tab" role="tab" id="tabW" aria-selected="false" type="button">Swim</button>
-    <button class="tab" role="tab" id="tabD" aria-selected="false" type="button">Stats</button>
   </div>
 </header>
 <div class="rope" aria-hidden="true"></div>
@@ -123,6 +126,38 @@ button:disabled{opacity:.4;cursor:default}
 .btn{min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;padding:0 16px}
 .go{background:var(--rope);color:#fff;border:0;font:800 22px "Barlow Condensed",sans-serif;box-shadow:0 2px 0 #b71f2c}
 .go:active{transform:translateY(1px);box-shadow:none}
+.pict{height:clamp(150px,34vw,200px);background:color-mix(in srgb,var(--pool) 7%,var(--card));border-bottom:1px solid var(--line);display:grid;place-items:center;padding:6px}
+.fig2{width:100%;height:100%;max-width:440px}
+.fig2 .fl{stroke:var(--mute);stroke-width:2;opacity:.5}
+.fig2 .pr{fill:color-mix(in srgb,var(--mute) 25%,transparent);stroke:var(--mute);stroke-width:1.5}
+.fig2 .pl{stroke:var(--mute);stroke-width:3;opacity:.6}
+.fig2 .gh{fill:none;stroke:var(--pool);stroke-width:6;stroke-linecap:round;stroke-linejoin:round;opacity:.13}
+.fig2 .ghh{fill:var(--pool);opacity:.13}
+.fig2 .lb{fill:none;stroke:var(--ink);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.fig2 .hd{fill:var(--ink)}
+.fig2 .bt{fill:var(--pool)}
+.fig2 .flab{font:800 22px "Barlow Condensed",sans-serif;fill:var(--rope)}
+.fig2 .breathe{fill:color-mix(in srgb,var(--pool) 25%,transparent);transform-origin:100px 60px;animation:br 4s ease-in-out infinite}
+@keyframes br{50%{transform:scale(1.5)}}
+.howto{margin:0 16px 12px;border:1px solid var(--line);border-radius:12px;padding:0 12px}
+.howto summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer;color:var(--pool)}
+.mus{margin:0 0 6px;font-size:15px}
+.how{margin:0 0 8px;padding-left:20px}.how li{margin:4px 0}
+.mh{margin:6px 0 2px;font-weight:700;color:var(--rope);font-size:15px}
+.miss{margin:0 0 8px;padding-left:20px;color:var(--mute)}
+.easy{margin:0 0 10px;font-size:15px;color:var(--ok);font-weight:600}
+.list li{cursor:pointer}
+.list li:hover{background:color-mix(in srgb,var(--pool) 6%,transparent);border-radius:8px}
+.list .i{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:inline-grid;place-items:center;font:700 14px Barlow,sans-serif;color:var(--pool)}
+.sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,20,40,.5)}
+.sheet[hidden]{display:none}
+.sheetIn{background:var(--card);width:min(560px,100%);max-height:88svh;overflow:auto;border-radius:20px 20px 0 0;padding:0 0 calc(16px + env(safe-area-inset-bottom))}
+@media(min-width:700px){.sheet{align-items:center}.sheetIn{border-radius:20px}}
+.sheetIn .pict{border-radius:20px 20px 0 0}
+.shHead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px 6px}
+.shHead h3{font-size:30px;font-weight:800}
+.shHead button{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:22px}
+#shBody{padding:0 16px}
 .hint{margin:0 16px 16px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--ok) 14%,transparent);font-size:15px;display:none}
 .hint.on{display:block}
 .done{padding:28px 16px;text-align:center;display:none}
@@ -135,6 +170,7 @@ button:disabled{opacity:.4;cursor:default}
   <div class="phase"><b id="phase">Warm-up</b><span id="count">Step 1 of 17</span></div>
   <div class="bar"><i id="prog"></i></div>
   <div id="live">
+    <div class="pict" id="pict"></div>
     <div class="stage">
       <div>
         <span class="tag" id="target">2 min</span>
@@ -151,6 +187,7 @@ button:disabled{opacity:.4;cursor:default}
       <div class="step"><button type="button" id="minus" aria-label="One less">−</button><input id="reps" type="number" inputmode="numeric" min="0" max="99" value="12"><button type="button" id="plus" aria-label="One more">+</button></div>
       <span class="last" id="lastTime"></span>
     </div>
+    <details class="howto" id="howto"><summary>How to do it</summary><div id="howBody"></div></details>
     <p class="hint" id="hint"></p>
     <div class="ctrl">
       <button class="btn" type="button" id="back" aria-label="Previous step">Back</button>
@@ -321,6 +358,14 @@ button:disabled{opacity:.4;cursor:default}
 </div>
 </main>
 
+<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shT">
+  <div class="sheetIn">
+    <div class="pict" id="shFig"></div>
+    <div class="shHead"><h3 id="shT">Exercise</h3><button type="button" id="shClose" aria-label="Close">×</button></div>
+    <div id="shBody"></div>
+  </div>
+</div>
+
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -368,6 +413,61 @@ let day=variantFor(today);
 let steps,i=0,reps={},left=0,tick=null,actx=null;
 const lastFor=id=>{for(let k=log.length-1;k>=0;k--){const e=log[k];if(e.reps&&e.reps[id])return e}return null};
 const rng=s=>s.lo===s.hi?String(s.lo):s.lo+"–"+s.hi;
+/* ---------- exercise library: explanations + animated pictograms ---------- */
+const FL='<line x1="4" y1="104" x2="196" y2="104" class="fl"/>';
+const P=(h,...L)=>({h,L});
+const EX={
+ birddog:{t:"Warm-up",mus:"Shoulders, upper back, core, hips",steps:["20 arm circles: 10 forwards, 10 backwards, arms straight.","5 bird dogs per side (shown): on hands and knees, hands under shoulders, knees under hips. Reach one arm forward and the opposite leg back until both are in line with your back. Hold 1 s, return, switch. Keep the back still, no twisting.","10 scapular push-ups: in a high plank with straight arms, let your chest sink between your shoulder blades, then push the floor away. Only the shoulder blades move.","10 squats: feet shoulder-width, sit back and down, chest up, stand tall."],miss:["Arching the lower back when the leg goes back in the bird dog","Rushing: this is about waking the body up, not speed"],
+  fig:{props:FL,K:[P([155,66],[[85,72],[140,72]],[[140,72],[140,103]],[[85,72],[85,103],[55,103]],[[140,72],[140,102]],[[85,72],[86,102],[57,102]]),P([156,64],[[85,72],[140,72]],[[140,72],[140,103]],[[85,72],[85,103],[55,103]],[[140,72],[190,66]],[[85,72],[55,73],[25,75]])],M:[1500,1300],H:[300,1000]}},
+ push_mon:{t:"Push-ups",mus:"Chest, front shoulders, triceps, core",steps:["Hands slightly wider than your shoulders, fingers forward.","Body in one straight line from head to heels: brace your abs and squeeze your glutes.","Lower until your chest is about a fist above the floor, elbows about 45° from your body.","Press back up until your arms are straight and your shoulder blades spread."],miss:["Hips sagging or lower back arching","Elbows flared straight out to the sides","Half reps that stop short"],easier:"Too hard? Put your hands on the bed edge.",
+  fig:{lin:1,props:FL,K:[P([163,62],[[28,103],[90,87],[150,70]],[[150,70],[150,87],[149,103]]),P([165,86],[[28,103],[90,98],[150,92]],[[150,92],[132,88],[149,103]])],M:[1200,900],H:[200,300]}},
+ push_wed:{t:"Decline push-ups",mus:"Upper chest, front shoulders, triceps",steps:["Feet on the bed, hands on the floor slightly wider than your shoulders.","Brace abs and glutes so your body stays a straight line. Your lower back must not sag.","Lower until your nose or chest nearly touches the floor, elbows about 45°.","Press up to straight arms."],miss:["Lower back sagging: if it does, switch back to standard push-ups","Head dropping towards the floor first"],
+  fig:{lin:1,props:FL+'<rect x="6" y="80" width="46" height="24" rx="4" class="pr"/>',K:[P([163,62],[[40,80],[95,75],[150,70]],[[150,70],[150,87],[149,103]]),P([165,86],[[40,80],[95,86],[150,92]],[[150,92],[132,88],[149,103]])],M:[1200,900],H:[200,300]}},
+ push_fri:{t:"Slow push-ups",mus:"Chest, triceps, core (more time under tension)",steps:["Standard push-up position, body in one straight line.","Count 3 seconds on the way down.","Touch a fist's height above the floor, no bounce.","Press up in about 1 second."],miss:["Speeding up when it gets hard: lower the reps instead","Letting the hips sag on the slow way down"],
+  fig:{lin:1,props:FL,K:[P([163,62],[[28,103],[90,87],[150,70]],[[150,70],[150,87],[149,103]]),P([165,86],[[28,103],[90,98],[150,92]],[[150,92],[132,88],[149,103]])],M:[3000,1000],H:[200,300],lab:["3 s down","1 s up"]}},
+ row:{t:"Wide table rows",mus:"Mid-back, rear shoulders, lats, biceps",steps:["Check the table is sturdy and won't tip. Lie under it with your chest below the edge.","Grip the edge a bit wider than shoulder-width. Heels on the floor, body straight.","Pull your chest to the edge with elbows out at 45–60°.","Squeeze your shoulder blades together for 1 s, then lower slowly."],miss:["Hips dropping before the chest moves","Shrugging your shoulders up to your ears"],easier:"Easier: bend your knees and put your feet flat.",
+  fig:{lin:1,props:FL+'<rect x="92" y="34" width="96" height="8" rx="3" class="pr"/><line x1="100" y1="42" x2="100" y2="104" class="pl"/><line x1="180" y1="42" x2="180" y2="104" class="pl"/>',K:[P([151,90],[[20,103],[80,98],[135,92]],[[135,92],[135,67],[135,42]]),P([150,51],[[20,103],[80,77],[135,57]],[[135,57],[118,52],[135,42]])],M:[1000,1400],H:[300,1000]}},
+ bridge:{t:"Single-leg glute bridge",mus:"Glutes, hamstrings",steps:["Lie on your back. One foot flat close to your hip, the other leg straight.","Push through the heel of the planted foot and lift your hips.","Stop when shoulders, hips and knee form a straight line. Don't arch higher.","Squeeze the glute for 1 s, lower slowly. Finish one side, then switch."],miss:["Arching the lower back at the top","Pushing through your toes instead of your heel"],
+  fig:{lin:1,props:FL,K:[P([166,98],[[150,100],[98,100]],[[98,100],[72,76],[60,103]],[[98,100],[44,82]],[[150,100],[118,103]]),P([166,98],[[150,100],[98,74]],[[98,74],[66,68],[62,103]],[[98,74],[44,47]],[[150,100],[118,103]])],M:[1000,1200],H:[300,1000]}},
+ deadbug:{t:"Dead bugs",mus:"Deep abs, lower abs (the V-line)",steps:["Lie on your back, arms pointing at the ceiling, hips and knees bent at 90°.","Press your lower back flat into the floor and keep it there.","Breathe out and slowly lower one arm behind your head and the opposite leg until both hover just above the floor.","Return and switch sides. 8 per side."],miss:["Lower back lifting off the floor: reach less far","Holding your breath"],
+  fig:{props:FL,K:[P([146,98],[[80,100],[130,100]],[[130,100],[128,60]],[[80,100],[82,72],[54,72]],[[130,100],[130,60]],[[80,100],[80,72],[52,72]]),P([146,98],[[80,100],[130,100]],[[130,100],[128,60]],[[80,100],[82,72],[54,72]],[[130,100],[172,93]],[[80,100],[54,96],[28,96]])],M:[2000,1500],H:[300,500]}},
+ plank:{t:"Side plank + leg lift",mus:"Obliques, outer hip (glute medius)",steps:["Lie on your side, elbow under your shoulder, forearm pointing forward.","Lift your hips so your body is one straight line from head to feet.","Slowly lift the top leg about 30 cm and lower it again. Keep the hips up.","25 s on one side, switch at the beep, 25 s on the other."],miss:["Hips sagging towards the floor","Rolling the top hip backwards"],easier:"Easier: bottom knee on the floor.",
+  fig:{props:FL,K:[P([164,70],[[150,103],[172,103]],[[150,103],[150,78]],[[150,78],[95,90],[35,103]],[[150,78],[150,62],[150,46]],[[95,90],[35,101]]),P([164,70],[[150,103],[172,103]],[[150,103],[150,78]],[[150,78],[95,90],[35,103]],[[150,78],[150,62],[150,46]],[[95,90],[33,72]])],M:[900,900],H:[200,200]}},
+ ytw:{t:"Prone Y-T-W raises",mus:"Lower traps, rhomboids, rotator cuff",steps:["Lie face down, forehead on a folded towel, thumbs pointing up.","Y: arms overhead in a Y. Lift them a few centimetres, hold 1 s, lower. 5 reps.","T: arms out to the sides. Same lift. 5 reps.","W: elbows bent, pull them down towards your ribs and squeeze the shoulder blades together. 5 reps."],miss:["Lifting your chest or arching your back: only the arms move","Shrugging towards your ears"],
+  fig:{top:1,props:"",K:[P([100,24],[[100,32],[100,78]],[[100,78],[92,112]],[[100,78],[108,112]],[[100,38],[86,24],[72,10]],[[100,38],[114,24],[128,10]]),P([100,24],[[100,32],[100,78]],[[100,78],[92,112]],[[100,78],[108,112]],[[100,38],[78,38],[56,38]],[[100,38],[122,38],[144,38]]),P([100,24],[[100,32],[100,78]],[[100,78],[92,112]],[[100,78],[108,112]],[[100,38],[82,52],[72,34]],[[100,38],[118,52],[128,34]])],M:[700,700,700],H:[900,900,900],lab:["Y","T","W"]}},
+ er:{t:"Side-lying external rotations",mus:"Rotator cuff (back of the shoulder)",steps:["Lie on your side, head supported. Rolled towel between your top elbow and your waist.","Top elbow bent at 90°, forearm resting across your belly, holding a filled water bottle.","Keeping the elbow pinned, rotate the forearm up towards the ceiling. 2 s up.","Lower in 2 s. 12 reps, then switch sides."],miss:["Elbow lifting away from your side","Rolling your body backwards to cheat the weight up"],
+  fig:{props:FL,bottle:5,K:[P([28,80],[[42,84],[120,90]],[[120,90],[152,98],[186,100]],[[44,88],[24,100]],[[45,82],[78,84]],[[78,84],[80,104]]),P([28,80],[[42,84],[120,90]],[[120,90],[152,98],[186,100]],[[44,88],[24,100]],[[45,82],[78,84]],[[78,84],[82,56]])],M:[2000,2000],H:[300,300]}},
+ rest:{t:"Rest",mus:"Recovery",steps:["Stand up, shake out your arms and legs.","Breathe in through the nose, out through the mouth.","The next round starts automatically."],miss:[],fig:null}
+};
+const exKey=s=>s.id==="warm"?"birddog":s.id==="push"?"push_"+day:s.id;
+const polar=L=>L.map(pts=>{const o=[pts[0][0],pts[0][1]];for(let k=1;k<pts.length;k++){const dx=pts[k][0]-pts[k-1][0],dy=pts[k][1]-pts[k-1][1];o.push(Math.atan2(dy,dx),Math.hypot(dx,dy))}return o});
+const unpolar=o=>{const pts=[[o[0],o[1]]];for(let k=2;k<o.length;k+=2){const p=pts[pts.length-1];pts.push([p[0]+Math.cos(o[k])*o[k+1],p[1]+Math.sin(o[k])*o[k+1]])}return pts};
+const lerpA=(a,b,t)=>{let d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;return a+d*t};
+const mix=(A,B,t,lin)=>{if(lin)return{h:[A.h[0]+(B.h[0]-A.h[0])*t,A.h[1]+(B.h[1]-A.h[1])*t],L:A.L.map((pts,li)=>pts.map((q,k)=>[q[0]+(B.L[li][k][0]-q[0])*t,q[1]+(B.L[li][k][1]-q[1])*t]))};const a=polar(A.L),b=polar(B.L);return{h:[A.h[0]+(B.h[0]-A.h[0])*t,A.h[1]+(B.h[1]-A.h[1])*t],L:a.map((la,li)=>unpolar(la.map((v,k)=>k<2||k%2===1?v+(b[li][k]-v)*t:lerpA(v,b[li][k],t))))}};
+const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
+const dpath=L=>L.map(pts=>"M"+pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join("L")).join("");
+const figSVG=(f,cls)=>{
+  if(!f)return `<svg viewBox="0 0 200 120" class="${cls}" aria-hidden="true"><circle cx="100" cy="60" r="26" class="breathe"/><text x="100" y="66" text-anchor="middle" class="flab">breathe</text></svg>`;
+  const ghosts=f.K.map(k=>`<path d="${dpath(k.L)}" class="gh"/><circle cx="${k.h[0]}" cy="${k.h[1]}" r="7" class="ghh"/>`).join("");
+  const k0=f.K[0];
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;f.K.forEach(k=>{[k.h,...k.L.flat()].forEach(([x,y])=>{x0=Math.min(x0,x);x1=Math.max(x1,x);y0=Math.min(y0,y);y1=Math.max(y1,y)})});
+  if(f.props.includes('y="34"'))y0=Math.min(y0,34);if(f.props.includes('x="6"'))x0=Math.min(x0,6);
+  x0-=14;x1+=14;y0-=14;y1=f.top?y1+12:110;
+  const w=x1-x0,h=y1-y0,vb=`${x0.toFixed(0)} ${y0.toFixed(0)} ${w.toFixed(0)} ${h.toFixed(0)}`;
+  return `<svg viewBox="${vb}" class="${cls}" aria-hidden="true">${f.props}${ghosts}<path class="lb" d="${dpath(k0.L)}"/><circle class="hd" cx="${k0.h[0]}" cy="${k0.h[1]}" r="7"/>${f.bottle?'<rect class="bt" width="8" height="14" rx="2"/>':""}${f.lab?`<text class="flab" x="${f.top?170:100}" y="${f.top?66:20}" text-anchor="middle"></text>`:""}</svg>`;
+};
+const RM=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
+const anims=new Set();
+const poseAt=(f,ms)=>{const n=f.K.length;let tot=0;for(let k=0;k<n;k++)tot+=f.H[k]+f.M[k];let t=ms%tot;for(let k=0;k<n;k++){if(t<f.H[k])return{p:f.K[k],k};t-=f.H[k];if(t<f.M[k])return{p:mix(f.K[k],f.K[(k+1)%n],ease(t/f.M[k]),f.lin),k};t-=f.M[k]}return{p:f.K[0],k:0}};
+const drawPose=(svg,f,ms)=>{const {p,k}=poseAt(f,ms);svg.querySelector(".lb").setAttribute("d",dpath(p.L));const h=svg.querySelector(".hd");h.setAttribute("cx",p.h[0].toFixed(1));h.setAttribute("cy",p.h[1].toFixed(1));
+  if(f.bottle){const l=p.L[f.bottle-1],e=l[l.length-1],b=svg.querySelector(".bt");b.setAttribute("x",(e[0]-4).toFixed(1));b.setAttribute("y",(e[1]-7).toFixed(1))}
+  if(f.lab){svg.querySelector(".flab").textContent=f.lab[k%f.lab.length]}};
+const animate=(host,key)=>{const f=EX[key]&&EX[key].fig;host.innerHTML=figSVG(f,"fig2");const svg=host.firstChild;[...anims].forEach(a=>{if(a.host===host)anims.delete(a)});if(!f)return;drawPose(svg,f,0);if(!RM)anims.add({host,svg,f,t0:performance.now()})};
+const loop=now=>{anims.forEach(a=>{if(!a.host.isConnected||!a.host.offsetParent)return;drawPose(a.svg,a.f,now-a.t0)});requestAnimationFrame(loop)};requestAnimationFrame(loop);
+const exHTML=key=>{const e=EX[key];return `<p class="mus"><b>Works:</b> ${esc(e.mus)}</p><ol class="how">${e.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>${e.miss.length?`<p class="mh">Avoid</p><ul class="miss">${e.miss.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:""}${e.easier?`<p class="easy">${esc(e.easier)}</p>`:""}`};
+const openSheet=key=>{const e=EX[key];$("shT").textContent=e.t;animate($("shFig"),key);$("shBody").innerHTML=exHTML(key);$("sheet").hidden=false;$("shClose").focus()};
+const closeSheet=()=>{$("sheet").hidden=true;anims.forEach(a=>{if(a.host===$("shFig"))anims.delete(a)})};
+
 const pushTotal=e=>e.reps&&e.reps.push?e.reps.push.reduce((a,b)=>a+(+b||0),0):0;
 const paceSec=(m,min)=>m&&min?min*60/(m/100):0;
 const fmtPace=sec=>sec?`${Math.floor(sec/60)}:${String(Math.round(sec%60)).padStart(2,"0")}`:"–";
@@ -418,7 +518,7 @@ const selectDay=key=>{
 const renderSeg=()=>{$("sday").innerHTML=SD.map(([k,l])=>`<button type="button" data-d="${k}" aria-pressed="${k===day}">${l} · ${esc(PUSH[k][0])}</button>`).join("")};
 const renderList=()=>{
   $("planTitle").textContent=`${SD.find(d=>d[0]===day)[1]} session`;
-  $("list").innerHTML=steps.map((s,k)=>{const t=s.type==="time"?`${Math.floor(s.sec/60)}:${String(s.sec%60).padStart(2,"0")}`:`${rng(s)}${s.side?" /side":""}`;return `<li class="${k===i?"cur":""} ${k<i?"ok":""}"><span class="n">${k<i?"✓":k+1}</span><span>${esc(s.name)}<small>${esc(s.ph)}</small></span><span class="t">${t}</span></li>`}).join("");
+  $("list").innerHTML=steps.map((s,k)=>{const t=s.type==="time"?`${Math.floor(s.sec/60)}:${String(s.sec%60).padStart(2,"0")}`:`${rng(s)}${s.side?" /side":""}`;return `<li class="${k===i?"cur":""} ${k<i?"ok":""}" data-ex="${esc(exKey(s))}" tabindex="0" role="button" aria-label="${esc(s.name)}: how to do it"><span class="n">${k<i?"✓":k+1}</span><span>${esc(s.name)}<small>${esc(s.ph)} · tap for how-to</small></span><span class="t">${t}</span></li>`}).join("");
 };
 const renderHist=()=>{
   if(!log.length){$("hist").innerHTML='<p class="empty">Nothing logged yet. Finish a session and it shows up here with your reps per round.</p>';return}
@@ -444,15 +544,18 @@ const show=()=>{
   $("phase").textContent=s.ph;$("count").textContent=`Step ${i+1} of ${steps.length}`;
   $("prog").style.width=`${i/steps.length*100}%`;
   $("name").textContent=s.name;$("cue").textContent=s.cue;
+  const ek=exKey(s);if($("pict").dataset.k!==ek){$("pict").dataset.k=ek;animate($("pict"),ek)}
+  $("howBody").innerHTML=exHTML(ek);
   $("back").disabled=i===0;
   if(s.type==="time"){
-    left=s.sec;$("target").textContent=s.id==="rest"?"Rest":`${s.sec} s`;showTime(s);
+    left=s.sec;$("big").style.fontSize="";$("target").textContent=s.id==="rest"?"Rest":`${s.sec} s`;showTime(s);
     $("logRow").style.display="none";$("timerBtn").style.visibility="visible";$("hint").classList.remove("on");
   }else{
     const L=lastFor(s.id);
     const v=(reps[s.id]&&reps[s.id][(s.r||1)-1])??(L?.reps[s.id]?.[(s.r||1)-1])??s.hi;
     $("reps").value=v;$("target").textContent=`Target ${rng(s)}${s.side?" per side":""}`;
     $("big").innerHTML=`${esc(rng(s))}<small>reps${s.side?"/side":""}</small>`;setArc(1);
+    $("big").style.fontSize=rng(s).length>3?"30px":"";
     $("logRow").style.display="";$("timerBtn").style.visibility="hidden";
     $("lastTime").textContent=L?`Last ${short(L.date)}: ${L.reps[s.id].join(" / ")}`:"First time logging this";
     const up=L&&L.reps[s.id].length===3&&L.reps[s.id].every(n=>n>=15)&&["push","row","bridge"].includes(s.id);
@@ -558,10 +661,10 @@ const renderStats=()=>{
 };
 
 /* ---------- views & events ---------- */
-const view=v=>{$("viewS").style.display=v==="S"?"":"none";$("viewW").style.display=v==="W"?"grid":"none";$("viewD").style.display=v==="D"?"grid":"none";$("tabS").setAttribute("aria-selected",v==="S");$("tabW").setAttribute("aria-selected",v==="W");$("tabD").setAttribute("aria-selected",v==="D");if(v==="D")renderStats()};
+const view=v=>{$("viewS").style.display=v==="S"?"":"none";$("viewW").style.display=v==="W"?"grid":"none";$("viewD").style.display=v==="D"?"grid":"none";$("tabS").setAttribute("aria-selected",v==="S");$("tabW").setAttribute("aria-selected",v==="W");$("statsBtn").setAttribute("aria-pressed",v==="D");if(v==="D")renderStats()};
 $("tabS").addEventListener("click",()=>view("S"));
 $("tabW").addEventListener("click",()=>view("W"));
-$("tabD").addEventListener("click",()=>view("D"));
+$("statsBtn").addEventListener("click",()=>view($("statsBtn").getAttribute("aria-pressed")==="true"?(PLAN[idx(pd(selDate))]==="W"?"W":"S"):"D"));
 $("prevW").addEventListener("click",()=>{weekStart=addD(weekStart,-7);renderWeek()});
 $("nextW").addEventListener("click",()=>{weekStart=addD(weekStart,7);renderWeek()});
 $("nowW").addEventListener("click",()=>{weekStart=monday(today);selectDay(ds(today))});
@@ -569,6 +672,12 @@ $("week").addEventListener("click",e=>{const b=e.target.closest(".wd");if(b)sele
 let tx=null;$("week").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
 $("week").addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>60){weekStart=addD(weekStart,dx<0?7:-7);renderWeek()}},{passive:true});
 $("sday").addEventListener("click",e=>{const b=e.target.closest("button");if(b)load(b.dataset.d)});
+$("list").addEventListener("click",e=>{const li=e.target.closest("li[data-ex]");if(li)openSheet(li.dataset.ex)});
+$("list").addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){const li=e.target.closest("li[data-ex]");if(li){e.preventDefault();openSheet(li.dataset.ex)}}});
+$("shClose").addEventListener("click",closeSheet);
+$("sheet").addEventListener("click",e=>{if(e.target===$("sheet"))closeSheet()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("sheet").hidden)closeSheet()});
+$("pict").addEventListener("click",()=>{const k=$("pict").dataset.k;if(k)openSheet(k)});
 $("next").addEventListener("click",()=>go(1));
 $("back").addEventListener("click",()=>go(-1));
 $("timerBtn").addEventListener("click",startT);

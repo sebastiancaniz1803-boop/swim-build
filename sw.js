@@ -1,5 +1,5 @@
 // Network first, so updates show immediately; cached copy when offline.
-const C = "swim-build-v2";
+const C = "swim-build-v3";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-180.png"]))); });
 self.addEventListener("activate", e => e.waitUntil(self.clients.claim()));
 self.addEventListener("fetch", e => {
