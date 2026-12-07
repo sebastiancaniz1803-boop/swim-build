@@ -1,6 +1,6 @@
 // Always ask the server first (bypassing the browser's HTTP cache), so updates show at once.
 // Falls back to the cached copy only when offline.
-const C = "swim-build-v7";
+const C = "swim-build-v8";
 self.addEventListener("install", e => { self.skipWaiting(); e.waitUntil(caches.open(C).then(c => c.addAll(["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-180.png"]))); });
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())));
 self.addEventListener("fetch", e => {
