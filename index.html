@@ -126,8 +126,17 @@ button:disabled{opacity:.4;cursor:default}
 .btn{min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;padding:0 16px}
 .go{background:var(--rope);color:#fff;border:0;font:800 22px "Barlow Condensed",sans-serif;box-shadow:0 2px 0 #b71f2c}
 .go:active{transform:translateY(1px);box-shadow:none}
-.pict{height:clamp(150px,34vw,200px);background:color-mix(in srgb,var(--pool) 7%,var(--card));border-bottom:1px solid var(--line);display:grid;place-items:center;padding:6px}
+.pict{height:clamp(190px,52vw,250px);background:color-mix(in srgb,var(--pool) 7%,var(--card));border-bottom:1px solid var(--line);display:grid;place-items:center;padding:6px}
 .fig2{width:100%;height:100%;max-width:440px}
+.pict{background:#dcecf8!important}
+.ph{position:relative;height:100%;display:flex;flex-direction:column;align-items:center;gap:4px}.ph .box{position:relative;flex:1;min-height:0;aspect-ratio:1;max-width:100%}
+.ph .box img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:12px}
+.ph .pk{opacity:0}
+.rm .ph .box{aspect-ratio:2;display:grid;grid-template-columns:1fr 1fr;gap:6px}.rm .ph .box img{position:static;opacity:1!important}
+.pn{flex:none;max-width:96%;font-size:12px;line-height:1.3;background:rgba(255,255,255,.92);color:#0b1a2a;padding:3px 8px;border-radius:999px;text-align:center}
+.fig2.ytw .flab{font:800 26px "Barlow Condensed",sans-serif;fill:#e63946}
+.credit{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw) 28px;font-size:13px;color:var(--mute)}
+.credit a{color:inherit}
 .fig2 .fl{stroke:var(--mute);stroke-width:2;opacity:.5}
 .fig2 .pr{fill:color-mix(in srgb,var(--mute) 25%,transparent);stroke:var(--mute);stroke-width:1.5}
 .fig2 .pl{stroke:var(--mute);stroke-width:3;opacity:.6}
@@ -358,6 +367,8 @@ button:disabled{opacity:.4;cursor:default}
 </div>
 </main>
 
+<p class="credit">Exercise illustrations by <a href="https://repdb.co" rel="nofollow">RepDB (repdb.co)</a>. External-rotation photo from <a href="https://github.com/yuhonas/free-exercise-db">free-exercise-db</a> (public domain).</p>
+
 <div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shT">
   <div class="sheetIn">
     <div class="pict" id="shFig"></div>
@@ -434,11 +445,13 @@ const EX={
  plank:{t:"Side plank + leg lift",mus:"Obliques, outer hip (glute medius)",steps:["Lie on your side, elbow under your shoulder, forearm pointing forward.","Lift your hips so your body is one straight line from head to feet.","Slowly lift the top leg about 30 cm and lower it again. Keep the hips up.","25 s on one side, switch at the beep, 25 s on the other."],miss:["Hips sagging towards the floor","Rolling the top hip backwards"],easier:"Easier: bottom knee on the floor.",
   fig:{props:FL,K:[P([164,70],[[150,103],[172,103]],[[150,103],[150,78]],[[150,78],[95,90],[35,103]],[[150,78],[150,62],[150,46]],[[95,90],[35,101]]),P([164,70],[[150,103],[172,103]],[[150,103],[150,78]],[[150,78],[95,90],[35,103]],[[150,78],[150,62],[150,46]],[[95,90],[33,72]])],M:[900,900],H:[200,200]}},
  ytw:{t:"Prone Y-T-W raises",mus:"Lower traps, rhomboids, rotator cuff",steps:["Lie face down, forehead on a folded towel, thumbs pointing up.","Y: arms overhead in a Y. Lift them a few centimetres, hold 1 s, lower. 5 reps.","T: arms out to the sides. Same lift. 5 reps.","W: elbows bent, pull them down towards your ribs and squeeze the shoulder blades together. 5 reps."],miss:["Lifting your chest or arching your back: only the arms move","Shrugging towards your ears"],
-  fig:{top:1,props:"",K:[P([100,24],[[100,32],[100,78]],[[100,78],[92,112]],[[100,78],[108,112]],[[100,38],[86,24],[72,10]],[[100,38],[114,24],[128,10]]),P([100,24],[[100,32],[100,78]],[[100,78],[92,112]],[[100,78],[108,112]],[[100,38],[78,38],[56,38]],[[100,38],[122,38],[144,38]]),P([100,24],[[100,32],[100,78]],[[100,78],[92,112]],[[100,78],[108,112]],[[100,38],[82,52],[72,34]],[[100,38],[118,52],[128,34]])],M:[700,700,700],H:[900,900,900],lab:["Y","T","W"]}},
+  fig:{ytw:1,props:"",K:[P([100,26],[[86,42],[74,26],[62,10]],[[114,42],[126,26],[138,10]]),P([100,26],[[86,42],[66,42],[46,42]],[[114,42],[134,42],[154,42]]),P([100,26],[[86,42],[72,56],[63,40]],[[114,42],[128,56],[137,40]])],M:[700,700,700],H:[900,900,900],lab:["Y","T","W"]}},
  er:{t:"Side-lying external rotations",mus:"Rotator cuff (back of the shoulder)",steps:["Lie on your side, head supported. Rolled towel between your top elbow and your waist.","Top elbow bent at 90°, forearm resting across your belly, holding a filled water bottle.","Keeping the elbow pinned, rotate the forearm up towards the ceiling. 2 s up.","Lower in 2 s. 12 reps, then switch sides."],miss:["Elbow lifting away from your side","Rolling your body backwards to cheat the weight up"],
   fig:{props:FL,bottle:5,K:[P([28,80],[[42,84],[120,90]],[[120,90],[152,98],[186,100]],[[44,88],[24,100]],[[45,82],[78,84]],[[78,84],[80,104]]),P([28,80],[[42,84],[120,90]],[[120,90],[152,98],[186,100]],[[44,88],[24,100]],[[45,82],[78,84]],[[78,84],[82,56]])],M:[2000,2000],H:[300,300]}},
  rest:{t:"Rest",mus:"Recovery",steps:["Stand up, shake out your arms and legs.","Breathe in through the nose, out through the mouth.","The next round starts automatically."],miss:[],fig:null}
 };
+const IMG={birddog:"bird-dog",push_mon:"push-up",push_fri:"push-up",push_wed:"decline-push-up",row:"inverted-row",bridge:"single-leg-glute-bridge",deadbug:"dead-bug",plank:"side-plank-leg-lift",er:"external-rotation"};
+const IMGNOTE={row:"Shown with a bar. At home, grip the edge of a sturdy table.",er:"Shown on a bench. On the floor works the same way.",plank:"Picture shows the easier knee-down version.",push_fri:"Same movement: 3 s down, 1 s up."};
 const exKey=s=>s.id==="warm"?"birddog":s.id==="push"?"push_"+day:s.id;
 const polar=L=>L.map(pts=>{const o=[pts[0][0],pts[0][1]];for(let k=1;k<pts.length;k++){const dx=pts[k][0]-pts[k-1][0],dy=pts[k][1]-pts[k-1][1];o.push(Math.atan2(dy,dx),Math.hypot(dx,dy))}return o});
 const unpolar=o=>{const pts=[[o[0],o[1]]];for(let k=2;k<o.length;k+=2){const p=pts[pts.length-1];pts.push([p[0]+Math.cos(o[k])*o[k+1],p[1]+Math.sin(o[k])*o[k+1]])}return pts};
@@ -446,7 +459,9 @@ const lerpA=(a,b,t)=>{let d=b-a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+
 const mix=(A,B,t,lin)=>{if(lin)return{h:[A.h[0]+(B.h[0]-A.h[0])*t,A.h[1]+(B.h[1]-A.h[1])*t],L:A.L.map((pts,li)=>pts.map((q,k)=>[q[0]+(B.L[li][k][0]-q[0])*t,q[1]+(B.L[li][k][1]-q[1])*t]))};const a=polar(A.L),b=polar(B.L);return{h:[A.h[0]+(B.h[0]-A.h[0])*t,A.h[1]+(B.h[1]-A.h[1])*t],L:a.map((la,li)=>unpolar(la.map((v,k)=>k<2||k%2===1?v+(b[li][k]-v)*t:lerpA(v,b[li][k],t))))}};
 const ease=t=>t<.5?2*t*t:1-((-2*t+2)**2)/2;
 const dpath=L=>L.map(pts=>"M"+pts.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join("L")).join("");
+const ytwSVG=f=>`<svg viewBox="20 -8 160 136" class="fig2 ytw" aria-hidden="true"><rect x="28" y="-4" width="144" height="128" rx="10" fill="#9fb6cc" opacity=".45"/><path d="M92 98L91 126M108 98L109 126" stroke="#f1c7a3" stroke-width="12" stroke-linecap="round"/><rect x="82" y="34" width="36" height="54" rx="12" fill="#2f9be0"/><rect x="83" y="80" width="34" height="22" rx="8" fill="#1f3b73"/><path class="lb" d="${dpath(f.K[0].L)}" fill="none" stroke="#f1c7a3" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/><ellipse cx="100" cy="26" rx="11" ry="12" fill="#5b3a29"/><circle class="hd" cx="100" cy="26" r="0"/><text class="flab" x="166" y="118" text-anchor="end"></text></svg>`;
 const figSVG=(f,cls)=>{
+  if(f&&f.ytw)return ytwSVG(f);
   if(!f)return `<svg viewBox="0 0 200 120" class="${cls}" aria-hidden="true"><circle cx="100" cy="60" r="26" class="breathe"/><text x="100" y="66" text-anchor="middle" class="flab">breathe</text></svg>`;
   const ghosts=f.K.map(k=>`<path d="${dpath(k.L)}" class="gh"/><circle cx="${k.h[0]}" cy="${k.h[1]}" r="7" class="ghh"/>`).join("");
   const k0=f.K[0];
@@ -462,8 +477,20 @@ const poseAt=(f,ms)=>{const n=f.K.length;let tot=0;for(let k=0;k<n;k++)tot+=f.H[
 const drawPose=(svg,f,ms)=>{const {p,k}=poseAt(f,ms);svg.querySelector(".lb").setAttribute("d",dpath(p.L));const h=svg.querySelector(".hd");h.setAttribute("cx",p.h[0].toFixed(1));h.setAttribute("cy",p.h[1].toFixed(1));
   if(f.bottle){const l=p.L[f.bottle-1],e=l[l.length-1],b=svg.querySelector(".bt");b.setAttribute("x",(e[0]-4).toFixed(1));b.setAttribute("y",(e[1]-7).toFixed(1))}
   if(f.lab){svg.querySelector(".flab").textContent=f.lab[k%f.lab.length]}};
-const animate=(host,key)=>{const f=EX[key]&&EX[key].fig;host.innerHTML=figSVG(f,"fig2");const svg=host.firstChild;[...anims].forEach(a=>{if(a.host===host)anims.delete(a)});if(!f)return;drawPose(svg,f,0);if(!RM)anims.add({host,svg,f,t0:performance.now()})};
-const loop=now=>{anims.forEach(a=>{if(!a.host.isConnected||!a.host.offsetParent)return;drawPose(a.svg,a.f,now-a.t0)});requestAnimationFrame(loop)};requestAnimationFrame(loop);
+const imgPhase=(f,ms)=>{let tot=0;for(let k=0;k<2;k++)tot+=f.H[k]+f.M[k];let t=ms%tot;if(t<f.H[0])return 0;t-=f.H[0];if(t<f.M[0])return ease(t/f.M[0]);t-=f.M[0];if(t<f.H[1])return 1;t-=f.H[1];return 1-ease(t/f.M[1])};
+const animate=(host,key)=>{
+  [...anims].forEach(a=>{if(a.host===host)anims.delete(a)});
+  const e=EX[key],f=e&&e.fig,im=IMG[key];
+  if(im){
+    host.innerHTML=`<div class="ph"><div class="box"><img src="img/${im}-start.webp" alt="${esc(e.t)}: start position" loading="lazy"><img class="pk" src="img/${im}-peak.webp" alt="${esc(e.t)}: end position" loading="lazy"></div>${IMGNOTE[key]?`<span class="pn">${esc(IMGNOTE[key])}</span>`:""}</div>`;
+    const pk=host.querySelector(".pk"),tm=f||{M:[1000,1000],H:[600,800]};
+    if(RM){pk.style.opacity=".0";host.classList.add("rm")}else anims.add({host,upd:ms=>{pk.style.opacity=imgPhase(tm,ms).toFixed(3)},t0:performance.now()});
+    return;
+  }
+  host.innerHTML=figSVG(f,"fig2");const svg=host.firstChild;if(!f)return;drawPose(svg,f,0);
+  if(!RM)anims.add({host,upd:ms=>drawPose(svg,f,ms),t0:performance.now()});
+};
+const loop=now=>{anims.forEach(a=>{if(!a.host.isConnected||!a.host.offsetParent)return;a.upd(now-a.t0)});requestAnimationFrame(loop)};requestAnimationFrame(loop);
 const exHTML=key=>{const e=EX[key];return `<p class="mus"><b>Works:</b> ${esc(e.mus)}</p><ol class="how">${e.steps.map(s=>`<li>${esc(s)}</li>`).join("")}</ol>${e.miss.length?`<p class="mh">Avoid</p><ul class="miss">${e.miss.map(s=>`<li>${esc(s)}</li>`).join("")}</ul>`:""}${e.easier?`<p class="easy">${esc(e.easier)}</p>`:""}`};
 const openSheet=key=>{const e=EX[key];$("shT").textContent=e.t;animate($("shFig"),key);$("shBody").innerHTML=exHTML(key);$("sheet").hidden=false;$("shClose").focus()};
 const closeSheet=()=>{$("sheet").hidden=true;anims.forEach(a=>{if(a.host===$("shFig"))anims.delete(a)})};
