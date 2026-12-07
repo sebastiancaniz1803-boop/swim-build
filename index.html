@@ -4,30 +4,32 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Swim Build">
-<meta name="theme-color" content="#0a63c9">
+<meta name="theme-color" content="#063d82">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="manifest" href="manifest.webmanifest">
-<title>Swim Build Workout</title>
+<title>Swim Build</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday, energetic morning coach
-   IDEA a pool deck: lane signage numbers, lane-rope stripes, tiled blue
-   PICTURE the live step card for strength days; the lane-by-lane set sheet for swim days
-   COLOUR pool blue ground band, white tiles, lane-rope red accent; deep night water in dark
-   TYPE Barlow Condensed 800 for signage + Barlow
-   LAYOUT phone: header with week strip, mode tabs, card, then lists; desktop: card left, lists right */
-:root{color-scheme:light dark;--bg:light-dark(#f4f8fc,#05131f);--card:light-dark(#ffffff,#0b2236);--ink:light-dark(#0b1a2a,#e8f1fa);--mute:light-dark(#4d6075,#93a9bf);--pool:light-dark(#0a63c9,#3f95ec);--deep:light-dark(#063d82,#0a2c52);--rope:#e63946;--line:light-dark(#d5e2ef,#183754);--ok:light-dark(#0a8a5a,#3ccf8e)}
+   IDEA a pool deck: lane signage numerals, lane-rope stripes, tiled water
+   PICTURE strength: live step card with ring timer; swim: lane-by-lane set sheet; stats: consistency grid of tiles
+   COLOUR deep pool blue header field, white tiles, lane-rope red accent, green for done; night water in dark
+   TYPE Barlow Condensed 800 for numerals and titles + Barlow text
+   LAYOUT phone: header with week lane + day label, tabs, card, then panels; desktop: card left, panels right */
+:root{color-scheme:light dark;--bg:light-dark(#eef4fa,#05131f);--card:light-dark(#ffffff,#0b2236);--ink:light-dark(#0b1a2a,#e8f1fa);--mute:light-dark(#4d6075,#93a9bf);--pool:light-dark(#0a63c9,#4a9cf0);--deep:#063d82;--rope:#e63946;--line:light-dark(#d5e2ef,#183754);--ok:light-dark(#0a8a5a,#3ccf8e);--sun:#f0a202;--shadow:light-dark(0 1px 2px rgba(6,61,130,.06),0 1px 2px rgba(0,0,0,.4))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom);-webkit-tap-highlight-color:transparent}
 h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
 button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
+button:disabled{opacity:.4;cursor:default}
 :focus-visible{outline:3px solid var(--rope);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -35,40 +37,67 @@ button{cursor:pointer}
 <body>
 
 <style>
-.top{background:var(--pool);color:#fff;padding:calc(14px + env(safe-area-inset-top)) max(16px,4vw) 0}
-.top h1{font-size:clamp(32px,7vw,44px);font-weight:800}
+.top{background:linear-gradient(160deg,#1173d8 0%,#063d82 85%);color:#fff;padding:calc(14px + env(safe-area-inset-top)) max(16px,4vw) 0;position:relative;overflow:hidden}
+.top::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 2px,transparent 2px),linear-gradient(90deg,rgba(255,255,255,.06) 2px,transparent 2px);background-size:40px 40px;pointer-events:none}
+.top>*{position:relative}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:40px;height:40px;border-radius:10px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+.top h1{margin:0;line-height:1}
+.wm{display:inline-flex;align-items:flex-end;gap:6px;transform:skewX(-8deg);font:800 clamp(34px,8vw,44px)/.86 "Barlow Condensed",sans-serif;letter-spacing:-.01em}
+.wm b{font-weight:800;color:#fff;position:relative;padding-bottom:7px}
+.wm b::after{content:"";position:absolute;left:1px;right:2px;bottom:0;height:5px;border-radius:3px;background:repeating-linear-gradient(90deg,var(--rope) 0 9px,#fff 9px 14px)}
+.wm i{font-style:normal;font-weight:800;color:transparent;-webkit-text-stroke:1.6px #fff;padding-bottom:7px}
 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .sub{opacity:.92;font-size:15px}
-.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:14px 0 12px}
-.wd{min-height:58px;border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 0;line-height:1.1}
-.wd b{font:700 18px "Barlow Condensed",sans-serif}
-.wd small{font-size:12px;opacity:.9}
-.wd.today{outline:2px solid #fff;outline-offset:-2px}
+.wnav{display:flex;align-items:center;gap:8px;margin-top:14px}
+.wnav button{width:44px;height:44px;border-radius:12px;border:0;background:rgba(255,255,255,.16);color:#fff;font-size:22px;line-height:1}
+.wnav .lbl{flex:1;text-align:center;font:700 20px "Barlow Condensed",sans-serif}
+.wnav .lbl small{display:block;font:500 13px Barlow,sans-serif;opacity:.85}
+.wnav .now{width:auto;padding:0 12px;font:600 14px Barlow,sans-serif}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:10px 0}
+.wd{min-height:64px;border:0;border-radius:12px;background:rgba(255,255,255,.13);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 0;line-height:1.1;position:relative}
+.wd b{font:700 15px Barlow,sans-serif;opacity:.9}
+.wd strong{font:800 22px "Barlow Condensed",sans-serif}
+.wd i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.55);margin-top:2px}
+.wd i.s{background:var(--rope)}.wd i.w{background:#7cc4ff}
+.wd.today strong{text-decoration:underline;text-underline-offset:3px}
 .wd.done{background:#fff;color:var(--deep)}
-.wd.done small{color:var(--ok);opacity:1;font-weight:600}
-.wd.rest{opacity:.55}
-.tabs{display:flex;gap:8px}
-.tab{flex:1;min-height:48px;border:0;border-radius:10px 10px 0 0;background:rgba(255,255,255,.16);color:#fff;font:700 20px "Barlow Condensed",sans-serif}
+.wd.done i{background:var(--ok)}
+.wd.sel{outline:3px solid #ffd84a;outline-offset:-3px}
+.wd.rest{opacity:.6}
+.daybar{display:flex;align-items:baseline;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:4px 2px 12px}
+.daybar h2{font-size:clamp(26px,6vw,32px);font-weight:800}
+.daybar span{font-size:15px;opacity:.92}
+.tabs{display:flex;gap:6px}
+.tab{flex:1;min-height:48px;border:0;border-radius:12px 12px 0 0;background:rgba(255,255,255,.14);color:#fff;font:700 20px "Barlow Condensed",sans-serif}
 .tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
 .rope{height:8px;background:repeating-linear-gradient(90deg,var(--rope) 0 18px,#fff 18px 36px)}
 </style>
 <header class="top">
   <div class="row">
-    <h1>Swim build</h1>
+    <div class="brand"><img src="icon-180.png" alt=""><h1 aria-label="Swim Build"><span class="wm" aria-hidden="true"><b>SWIM</b><i>BUILD</i></span></h1></div>
     <div class="sub" id="weekInfo">Strength Mon · Wed · Fri, swim Tue · Thu · Sun</div>
   </div>
-  <div class="week" id="week" aria-label="This week"></div>
+  <div class="wnav">
+    <button type="button" id="prevW" aria-label="Previous week">‹</button>
+    <div class="lbl" id="wLbl">This week<small>7–13 Dec</small></div>
+    <button type="button" class="now" id="nowW">Today</button>
+    <button type="button" id="nextW" aria-label="Next week">›</button>
+  </div>
+  <div class="week" id="week" aria-label="Days of the week"></div>
+  <div class="daybar"><h2 id="dayName">Monday</h2><span id="dayInfo">Strength day</span></div>
   <div class="tabs" role="tablist">
     <button class="tab" role="tab" id="tabS" aria-selected="true" type="button">Strength</button>
     <button class="tab" role="tab" id="tabW" aria-selected="false" type="button">Swim</button>
+    <button class="tab" role="tab" id="tabD" aria-selected="false" type="button">Stats</button>
   </div>
 </header>
 <div class="rope" aria-hidden="true"></div>
 
 <style>
-.wrap{display:grid;gap:20px;padding:20px max(16px,4vw) 32px;max-width:1240px;margin:0 auto}
+.wrap{display:grid;gap:18px;padding:18px max(16px,4vw) 32px;max-width:1240px;margin:0 auto}
 @media(min-width:900px){.wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}.sticky{position:sticky;top:16px}}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow)}
 .seg{display:flex;gap:6px;padding:12px 16px 0}
 .seg button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;font-weight:600;font-size:15px}
 .seg button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
@@ -78,7 +107,7 @@ button{cursor:pointer}
 .bar i{display:block;height:100%;background:var(--rope);width:0;transition:width .3s}
 .stage{padding:18px 16px 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
 .stage h2{font-size:clamp(34px,8vw,48px);font-weight:800;text-wrap:balance}
-.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--pool);margin-bottom:4px}
+.tag{display:inline-block;font-size:13px;font-weight:700;color:var(--pool);margin-bottom:4px}
 .cue{color:var(--mute);margin:8px 0 0}
 .ring{width:118px;height:118px;position:relative}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
@@ -92,8 +121,8 @@ button{cursor:pointer}
 .last{font-size:14px;color:var(--mute)}
 .ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:0 16px 16px}
 .btn{min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;padding:0 16px}
-.go{background:var(--rope);color:#fff;border:0;font:800 22px "Barlow Condensed",sans-serif}
-.go:active{transform:scale(.98)}
+.go{background:var(--rope);color:#fff;border:0;font:800 22px "Barlow Condensed",sans-serif;box-shadow:0 2px 0 #b71f2c}
+.go:active{transform:translateY(1px);box-shadow:none}
 .hint{margin:0 16px 16px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--ok) 14%,transparent);font-size:15px;display:none}
 .hint.on{display:block}
 .done{padding:28px 16px;text-align:center;display:none}
@@ -102,7 +131,7 @@ button{cursor:pointer}
 </style>
 <main class="wrap" id="viewS">
 <section class="card sticky" aria-live="polite">
-  <div class="seg" id="sday" role="group" aria-label="Strength day"></div>
+  <div class="seg" id="sday" role="group" aria-label="Strength variation"></div>
   <div class="phase"><b id="phase">Warm-up</b><span id="count">Step 1 of 17</span></div>
   <div class="bar"><i id="prog"></i></div>
   <div id="live">
@@ -137,8 +166,8 @@ button{cursor:pointer}
 </section>
 
 <style>
-.side{display:grid;gap:20px}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.side{display:grid;gap:18px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow)}
 .panel h3{font-size:26px;font-weight:700;margin-bottom:10px}
 .list{list-style:none;margin:0;padding:0}
 .list li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:9px 4px;border-top:1px solid var(--line)}
@@ -160,7 +189,7 @@ button{cursor:pointer}
 </style>
 <aside class="side">
   <section class="panel">
-    <h3 id="planTitle">Today's session</h3>
+    <h3 id="planTitle">Session</h3>
     <ol class="list" id="list"></ol>
   </section>
   <section class="panel">
@@ -180,7 +209,7 @@ button{cursor:pointer}
 </main>
 
 <style>
-#viewW{display:none}
+#viewW,#viewD{display:none}
 .sheet{padding:16px}
 .sheet h2{font-size:clamp(32px,7vw,44px);font-weight:800}
 .big{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline;margin:6px 0 4px}
@@ -204,14 +233,6 @@ button{cursor:pointer}
 .feel button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;font:700 18px "Barlow Condensed",sans-serif}
 .feel button[aria-pressed=true]{background:var(--pool);border-color:var(--pool);color:#fff}
 .msg{color:var(--ok);font-weight:600;min-height:24px;margin:8px 0 0}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.stat{border:1px solid var(--line);border-radius:12px;padding:10px}
-.stat b{display:block;font:800 28px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
-.stat span{font-size:13px;color:var(--mute)}
-.bars{display:grid;gap:6px;margin:4px 0 14px}
-.brow{display:grid;grid-template-columns:4.6em minmax(0,1fr) 4.2em;gap:8px;align-items:center;font-size:14px}
-.brow i{display:block;height:14px;border-radius:7px;background:var(--pool)}
-.brow em{font-style:normal;text-align:right;white-space:nowrap;color:var(--mute)}
 .del{background:none;border:0;color:var(--mute);min-height:44px;min-width:44px}
 </style>
 <main class="wrap" id="viewW">
@@ -239,11 +260,6 @@ button{cursor:pointer}
 </section>
 <aside class="side">
   <section class="panel">
-    <h3>Swim totals</h3>
-    <div class="stats" id="stats"></div>
-    <div class="bars" id="bars"></div>
-  </section>
-  <section class="panel">
     <h3>Swim log</h3>
     <div class="scroll" id="swHist"></div>
   </section>
@@ -257,6 +273,54 @@ button{cursor:pointer}
 </aside>
 </main>
 
+<style>
+#viewD .head{grid-column:1/-1}
+.verdict{font-size:clamp(26px,5.5vw,34px);font-weight:800}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5em,1fr));gap:10px;margin-top:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;box-shadow:var(--shadow)}
+.kpi b{display:block;font:800 clamp(28px,7vw,36px)/1.05 "Barlow Condensed",sans-serif;white-space:nowrap}
+.kpi span{font-size:14px;color:var(--mute)}
+.kpi em{display:block;font-style:normal;font-size:13px;font-weight:700;margin-top:2px}
+.up{color:var(--ok)}.dn{color:var(--rope)}.eq{color:var(--mute)}
+.grid8{display:grid;grid-template-columns:4.2em repeat(7,minmax(0,1fr));gap:4px;align-items:center;font-size:13px}
+.grid8 .h{text-align:center;color:var(--mute);font-weight:600}
+.grid8 .w{color:var(--mute);white-space:nowrap}
+.cell{aspect-ratio:1;border-radius:6px;background:color-mix(in srgb,var(--line) 70%,transparent);max-height:34px}
+.cell.ps,.cell.pw{background:transparent;border:2px dashed var(--line)}
+.cell.s{background:var(--rope)}.cell.w{background:var(--pool)}.cell.sw{background:linear-gradient(135deg,var(--rope) 50%,var(--pool) 50%)}
+.cell.fut{opacity:.35}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+.fig{position:relative;height:180px}
+.fig svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.fig text{font:13px Barlow,sans-serif;fill:var(--mute);paint-order:stroke;stroke:var(--card);stroke-width:4px}
+.fig .lv{font:700 15px "Barlow Condensed",sans-serif;fill:var(--ink)}
+.cap{font-size:14px;color:var(--mute);margin:6px 0 0}
+</style>
+<main class="wrap" id="viewD">
+<section class="head">
+  <h2 class="verdict" id="verdict">Your last 4 weeks</h2>
+  <div class="kpis" id="kpis"></div>
+</section>
+<section class="panel">
+  <h3>Consistency, last 8 weeks</h3>
+  <div class="grid8" id="grid8"></div>
+  <div class="legend"><span><i style="background:var(--rope)"></i>strength</span><span><i style="background:var(--pool)"></i>swim</span><span><i style="border:2px dashed var(--line)"></i>planned, missed</span></div>
+</section>
+<div class="side">
+  <section class="panel">
+    <h3>Push-ups per session</h3>
+    <div class="fig" id="figP"></div>
+    <p class="cap" id="capP"></p>
+  </section>
+  <section class="panel">
+    <h3>Swim pace per 100 m</h3>
+    <div class="fig" id="figS"></div>
+    <p class="cap" id="capS"></p>
+  </section>
+</div>
+</main>
+
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -265,7 +329,18 @@ const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e)
 const ds=(t=new Date())=>`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;
 const pd=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
 const monday=t=>{const x=new Date(t);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+const addD=(t,n)=>{const x=new Date(t);x.setDate(x.getDate()+n);return x};
 const short=s=>s.slice(8,10)+"."+s.slice(5,7);
+const MON=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+const DN=["Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"];
+const PLAN=["S","W","S","W","S","","W"];
+const idx=t=>(t.getDay()+6)%7;
+
+/* ---------- data ---------- */
+let log=store.get("swimLog",[]);
+let swims=store.get("swimSessions",[]);
+const sessOn=key=>log.filter(e=>e.date===key);
+const swimOn=key=>swims.filter(e=>e.date===key);
 
 /* ---------- strength ---------- */
 const PUSH={mon:["Push-ups","Standard. Brace your core so the lower back never sags; chest to a fist's height off the floor."],wed:["Decline push-ups","Feet on the bed, hands on the floor. Squeeze glutes and abs to keep the back neutral."],fri:["Slow push-ups","3 seconds down, 1 second up. Body stays in one straight line."]};
@@ -285,28 +360,61 @@ const build=d=>{
   s.push({id:"er",ph:"Finisher",name:"Side-lying external rotations",type:"reps",lo:12,hi:12,side:1,cue:"Elbow pinned at 90° to your waist, rotate forearm up. A filled water bottle works."});
   return s;
 };
-const wd=new Date().getDay();
-let day=wd===3||wd===2?"wed":wd===5||wd===4?"fri":"mon";
+const today=new Date();today.setHours(0,0,0,0);
+let selDate=ds(today);
+let weekStart=monday(today);
+const variantFor=t=>{const k=idx(t);return k<=1?"mon":k<=3?"wed":"fri"};
+let day=variantFor(today);
 let steps,i=0,reps={},left=0,tick=null,actx=null;
-let log=store.get("swimLog",[]);
-let swims=store.get("swimSessions",[]);
 const lastFor=id=>{for(let k=log.length-1;k>=0;k--){const e=log[k];if(e.reps&&e.reps[id])return e}return null};
 const rng=s=>s.lo===s.hi?String(s.lo):s.lo+"–"+s.hi;
+const pushTotal=e=>e.reps&&e.reps.push?e.reps.push.reduce((a,b)=>a+(+b||0),0):0;
+const paceSec=(m,min)=>m&&min?min*60/(m/100):0;
+const fmtPace=sec=>sec?`${Math.floor(sec/60)}:${String(Math.round(sec%60)).padStart(2,"0")}`:"–";
+const paceTxt=(m,min)=>{const p=paceSec(m,min);return p?fmtPace(p)+" /100 m":""};
 
+/* ---------- header: week + day ---------- */
 const renderWeek=()=>{
-  const m=monday(new Date()),today=ds();
-  const plan=["S","W","S","W","S","","W"],nm=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
-  let doneS=0,doneW=0;
-  $("week").innerHTML=nm.map((n,k)=>{
-    const d=new Date(m);d.setDate(m.getDate()+k);const key=ds(d);
-    const isS=log.some(e=>e.date===key),isW=swims.some(e=>e.date===key);
-    if(isS)doneS++;if(isW)doneW++;
-    const p=plan[k],dn=(p==="S"&&isS)||(p==="W"&&isW)||(!p&&(isS||isW));
-    const lab=dn?"✓ "+(isW&&!isS?"swim":"done"):p==="S"?"strength":p==="W"?"swim":"rest";
-    return `<button type="button" class="wd ${key===today?"today":""} ${dn?"done":""} ${!p&&!dn?"rest":""}" data-p="${p}" data-k="${k}" aria-label="${n} ${lab}"><b>${n}</b><small>${lab}</small></button>`;
+  const tk=ds(today),end=addD(weekStart,6);
+  const same=weekStart.getMonth()===end.getMonth();
+  const range=same?`${weekStart.getDate()}–${end.getDate()} ${MON[end.getMonth()]}`:`${weekStart.getDate()} ${MON[weekStart.getMonth()]} – ${end.getDate()} ${MON[end.getMonth()]}`;
+  const diff=Math.round((weekStart-monday(today))/6048e5);
+  const name=diff===0?"This week":diff===-1?"Last week":diff===1?"Next week":diff<0?`${-diff} weeks ago`:`In ${diff} weeks`;
+  $("wLbl").innerHTML=`${esc(name)}<small>${esc(range)}</small>`;
+  $("nowW").style.visibility=diff===0&&selDate===tk?"hidden":"visible";
+  let nS=0,nW=0;
+  $("week").innerHTML=DN.map((n,k)=>{
+    const d=addD(weekStart,k),key=ds(d),p=PLAN[k];
+    const isS=sessOn(key).length>0,isW=swimOn(key).length>0;
+    if(isS)nS++;if(isW)nW++;
+    const dn=(p==="S"&&isS)||(p==="W"&&isW)||(!p&&(isS||isW));
+    const dot=p==="S"?"s":p==="W"?"w":"";
+    const lab=`${n} ${d.getDate()} ${MON[d.getMonth()]}, ${p==="S"?"strength":p==="W"?"swim":"rest"}${dn?", done":""}`;
+    return `<button type="button" class="wd ${key===tk?"today":""} ${dn?"done":""} ${key===selDate?"sel":""} ${!p&&!dn?"rest":""}" data-key="${key}" aria-label="${esc(lab)}" aria-pressed="${key===selDate}"><b>${n.slice(0,2)}</b><strong>${d.getDate()}</strong><i class="${dot}"></i></button>`;
   }).join("");
-  $("weekInfo").textContent=`This week: ${Math.min(doneS,3)}/3 strength · ${Math.min(doneW,3)}/3 swims`;
+  $("weekInfo").textContent=`${Math.min(nS,3)}/3 strength · ${Math.min(nW,3)}/3 swims`;
 };
+const renderDay=()=>{
+  const d=pd(selDate),k=idx(d),p=PLAN[k];
+  const tk=ds(today);
+  const rel=selDate===tk?"Today, ":selDate===ds(addD(today,-1))?"Yesterday, ":selDate===ds(addD(today,1))?"Tomorrow, ":"";
+  $("dayName").textContent=`${DN[k]}, ${d.getDate()} ${MON[d.getMonth()]}`;
+  const s=sessOn(selDate),w=swimOn(selDate);
+  const parts=[];
+  if(s.length)parts.push(`${pushTotal(s[s.length-1])} push-ups logged`);
+  if(w.length){const t=w.reduce((a,x)=>a+x.total,0);parts.push(`${(t/1000).toFixed(1)} km swum`)}
+  const plan=p==="S"?"Strength day":p==="W"?"Swim day":"Rest day";
+  $("dayInfo").textContent=rel+(parts.length?plan+" · "+parts.join(" · "):plan);
+};
+const selectDay=key=>{
+  selDate=key;const d=pd(key),p=PLAN[idx(d)];
+  $("swDate").value=key;
+  if(p==="S"){day=variantFor(d);load(day);view("S")}
+  else if(p==="W"){view("W")}
+  renderWeek();renderDay();renderSwimHist();
+};
+
+/* ---------- strength player ---------- */
 const renderSeg=()=>{$("sday").innerHTML=SD.map(([k,l])=>`<button type="button" data-d="${k}" aria-pressed="${k===day}">${l} · ${esc(PUSH[k][0])}</button>`).join("")};
 const renderList=()=>{
   $("planTitle").textContent=`${SD.find(d=>d[0]===day)[1]} session`;
@@ -315,7 +423,7 @@ const renderList=()=>{
 const renderHist=()=>{
   if(!log.length){$("hist").innerHTML='<p class="empty">Nothing logged yet. Finish a session and it shows up here with your reps per round.</p>';return}
   const f=a=>a?a.join("/"):"–";
-  const rows=log.slice(-8).reverse().map(e=>`<tr><td>${esc(short(e.date))} ${esc(e.day)}</td><td>${esc(f(e.reps.push))}</td><td>${esc(f(e.reps.row))}</td><td>${esc(f(e.reps.bridge))}</td></tr>`).join("");
+  const rows=log.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,8).map(e=>`<tr><td>${esc(short(e.date))} ${esc(e.day)}</td><td>${esc(f(e.reps.push))}</td><td>${esc(f(e.reps.row))}</td><td>${esc(f(e.reps.bridge))}</td></tr>`).join("");
   $("hist").innerHTML=`<table class="hist"><thead><tr><th>Date</th><th>Push</th><th>Rows</th><th>Bridge</th></tr></thead><tbody>${rows}</tbody></table>`;
 };
 const setArc=f=>{$("arc").style.strokeDashoffset=String(326.7*(1-f))};
@@ -358,49 +466,108 @@ const save=()=>{const s=steps[i];if(!s||s.type!=="reps")return;const a=reps[s.id
 const go=d=>{save();if(d>0&&i===steps.length-1){finish();return}i=Math.max(0,Math.min(steps.length-1,i+d));show()};
 const finish=()=>{
   stopT();
-  log.push({date:ds(),day,reps});store.set("swimLog",log);store.set("swimCur",null);
+  const date=selDate>ds(today)?ds(today):selDate;
+  log=log.filter(e=>!(e.date===date&&e.day===day));
+  log.push({date,day,reps});log.sort((a,b)=>a.date.localeCompare(b.date));
+  store.set("swimLog",log);store.set("swimCur",null);
   $("prog").style.width="100%";$("live").style.display="none";$("done").style.display="block";
-  const p=reps.push?reps.push.reduce((a,b)=>a+b,0):0;
-  $("doneTxt").textContent=`${p} push-ups across 3 rounds. ${SD.find(x=>x[0]===day)[1]} done.`;
-  i=steps.length;renderList();renderWeek();renderHist();
+  const p=pushTotal({reps});const d=pd(date);
+  $("doneTxt").textContent=`${p} push-ups across 3 rounds, logged for ${DN[idx(d)]} ${d.getDate()} ${MON[d.getMonth()]}.`;
+  i=steps.length;renderList();renderWeek();renderDay();renderHist();renderStats();
 };
 const load=d=>{day=d;steps=build(d);const c=store.get("swimCur",null);if(c&&c.day===d&&c.date===ds()&&c.v===2){i=Math.min(c.i,steps.length-1);reps=c.reps||{}}else{i=0;reps={}}renderSeg();show()};
 
 /* ---------- swim ---------- */
 const ST={breast:["Breaststroke","#0a8a5a"],paddles:["Crawl with paddles","#e63946"],crawl:["Crawl","#0a63c9"],kick:["Kick with board","#f0a202"]};
 const TPL={A:[["breast",600],["paddles",600],["crawl",600],["breast",200]],B:[["breast",600],["paddles",600],["kick",200],["crawl",600]]};
-let sets=[],feel=3,tpl="A";
-const setTpl=t=>{tpl=t;sets=TPL[t].map(([k,m])=>({k,m}));$("tplA").setAttribute("aria-pressed",t==="A");$("tplB").setAttribute("aria-pressed",t==="B");renderLanes()};
+let sets=[],feel=3;
+const setTpl=t=>{sets=TPL[t].map(([k,m])=>({k,m}));$("tplA").setAttribute("aria-pressed",t==="A");$("tplB").setAttribute("aria-pressed",t==="B");renderLanes()};
 const total=()=>sets.reduce((a,s)=>a+(+s.m||0),0);
-const paceTxt=(m,min)=>{if(!m||!min)return"";const sec=min*60/(m/100);return `${Math.floor(sec/60)}:${String(Math.round(sec%60)).padStart(2,"0")} /100 m`};
 const renderTotals=()=>{const t=total(),mins=parseFloat($("swTime").value);$("swTotal").textContent=`${t} m`;$("swPace").textContent=paceTxt(t,mins)||"enter your time for pace per 100 m"};
 const renderLanes=()=>{
   $("lanes").innerHTML=sets.map((s,k)=>`<li><span class="sw" style="background:${ST[s.k][1]}"></span><span class="lb">${esc(ST[s.k][0])}<small>Set ${k+1}</small></span><input type="number" inputmode="numeric" min="0" step="25" value="${esc(s.m)}" data-k="${k}" aria-label="${esc(ST[s.k][0])} metres"><button type="button" class="x" data-x="${k}" aria-label="Remove set">×</button></li>`).join("");
   renderTotals();
 };
 const renderFeel=()=>{$("feel").innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-f="${n}" aria-pressed="${n===feel}">${n}</button>`).join("")};
-const renderSwimStats=()=>{
-  const m=monday(new Date());
-  const wk=[];for(let k=5;k>=0;k--){const s=new Date(m);s.setDate(m.getDate()-7*k);const e=new Date(s);e.setDate(s.getDate()+7);const tot=swims.filter(x=>{const d=pd(x.date);return d>=s&&d<e}).reduce((a,x)=>a+x.total,0);wk.push([s,tot])}
-  const thisW=wk[5][1],cnt=swims.filter(x=>pd(x.date)>=m).length;
-  const timed=swims.filter(x=>x.min).slice(-5);const avg=timed.length?paceTxt(timed.reduce((a,x)=>a+x.total,0),timed.reduce((a,x)=>a+x.min,0)):"–";
-  $("stats").innerHTML=`<div class="stat"><b>${(thisW/1000).toFixed(1)} km</b><span>this week</span></div><div class="stat"><b>${cnt}/3</b><span>swims this week</span></div><div class="stat"><b>${esc(avg.replace(" /100 m",""))}</b><span>avg pace /100 m</span></div>`;
-  const max=Math.max(6000,...wk.map(w=>w[1]));
-  $("bars").innerHTML=wk.map(([s,t],k)=>`<div class="brow"><span>${k===5?"This wk":short(ds(s))}</span><i style="width:${Math.max(t?2:0,t/max*100)}%;${k<5?"opacity:.55":""}"></i><em>${(t/1000).toFixed(1)} km</em></div>`).join("");
-};
 const renderSwimHist=()=>{
   if(!swims.length){$("swHist").innerHTML='<p class="empty">No swims logged yet. Save your Tuesday, Thursday and Sunday sessions and they appear here.</p>';return}
-  const rows=swims.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12).map(e=>`<tr><td>${esc(short(e.date))}</td><td>${esc(e.total)} m</td><td>${e.min?esc(e.min)+" min":"–"}</td><td>${esc(paceTxt(e.total,e.min).replace(" /100 m","")||"–")}</td><td>${esc(e.feel)}/5</td><td><button type="button" class="del" data-id="${esc(e.id)}" aria-label="Delete swim">×</button></td></tr>${e.note?`<tr><td colspan="6" style="text-align:left;white-space:normal;color:var(--mute);border-top:0;padding-top:0">${esc(e.note)}</td></tr>`:""}`).join("");
+  const rows=swims.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12).map(e=>`<tr${e.date===selDate?' style="background:color-mix(in srgb,var(--pool) 10%,transparent)"':""}><td>${esc(short(e.date))}</td><td>${esc(e.total)} m</td><td>${e.min?esc(e.min)+" min":"–"}</td><td>${esc(fmtPace(paceSec(e.total,e.min)))}</td><td>${esc(e.feel)}/5</td><td><button type="button" class="del" data-id="${esc(e.id)}" aria-label="Delete swim">×</button></td></tr>${e.note?`<tr><td colspan="6" style="text-align:left;white-space:normal;color:var(--mute);border-top:0;padding-top:0">${esc(e.note)}</td></tr>`:""}`).join("");
   $("swHist").innerHTML=`<table class="hist"><thead><tr><th>Date</th><th>Dist</th><th>Time</th><th>Pace</th><th>Feel</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
 };
 $("addrow").innerHTML=Object.entries(ST).map(([k,[n]])=>`<button type="button" data-add="${k}">+ ${esc(n)}</button>`).join("");
 
-/* ---------- views ---------- */
-const view=v=>{$("viewS").style.display=v==="S"?"":"none";$("viewW").style.display=v==="W"?"grid":"none";$("tabS").setAttribute("aria-selected",v==="S");$("tabW").setAttribute("aria-selected",v==="W");store.set("swimView",v)};
+/* ---------- stats ---------- */
+const chg=(a,b,unit,lowerBetter)=>{if(!b)return`<em class="eq">no earlier data</em>`;const d=a-b;if(Math.abs(d)<1e-9)return`<em class="eq">same as before</em>`;const good=lowerBetter?d<0:d>0;return`<em class="${good?"up":"dn"}">${d>0?"▲":"▼"} ${esc(unit(Math.abs(d)))} vs prior 4 wk</em>`};
+const inRange=(arr,a,b)=>arr.filter(x=>{const d=pd(x.date);return d>=a&&d<b});
+const line=(el,pts,fmt,lowerBetter,empty)=>{
+  const draw=()=>{
+    const W=el.clientWidth,H=el.clientHeight;
+    if(pts.length<2){el.innerHTML=`<svg><text x="0" y="24">${esc(empty)}</text></svg>`;return}
+    const L=8,R=56,T=18,B=24,vs=pts.map(p=>p.v);let lo=Math.min(...vs),hi=Math.max(...vs);if(hi===lo){hi+=1;lo-=1}
+    const pad=(hi-lo)*.15;lo-=pad;hi+=pad;
+    const x=k=>L+(W-L-R)*k/(pts.length-1);
+    const y=v=>lowerBetter?T+(H-T-B)*(v-lo)/(hi-lo):T+(H-T-B)*(1-(v-lo)/(hi-lo));
+    const path=pts.map((p,k)=>`${k?"L":"M"}${x(k).toFixed(1)},${y(p.v).toFixed(1)}`).join("");
+    const area=`${path}L${x(pts.length-1)},${H-B}L${x(0)},${H-B}Z`;
+    const best=lowerBetter?Math.min(...vs):Math.max(...vs);
+    const n=pts.length,lp=pts[n-1];
+    const ticks=W<520?[0,n-1]:[0,Math.floor((n-1)/2),n-1];
+    el.innerHTML=`<svg role="img" aria-label="Trend chart"><defs><linearGradient id="g${el.id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--pool)" stop-opacity=".25"/><stop offset="1" stop-color="var(--pool)" stop-opacity="0"/></linearGradient></defs>
+<line x1="${L}" x2="${W-R}" y1="${y(best)}" y2="${y(best)}" stroke="var(--ok)" stroke-dasharray="4 4"/>
+<path d="${area}" fill="url(#g${el.id})"/><path d="${path}" fill="none" stroke="var(--pool)" stroke-width="3" stroke-linejoin="round"/>
+${pts.map((p,k)=>`<circle cx="${x(k)}" cy="${y(p.v)}" r="${k===n-1?5:3}" fill="${k===n-1?"var(--rope)":"var(--pool)"}"/>`).join("")}
+<text class="lv" x="${x(n-1)+10}" y="${y(lp.v)+5}">${esc(fmt(lp.v))}</text>
+<text x="${W-R+10}" y="${y(best)-6}" style="fill:var(--ok)">best</text>
+${ticks.map(k=>`<text x="${x(k)}" y="${H-4}" text-anchor="${k===0?"start":k===n-1?"end":"middle"}">${esc(short(pts[k].d))}</text>`).join("")}</svg>`;
+  };
+  if(el._ro)el._ro.disconnect();const ro=new ResizeObserver(draw);ro.observe(el);el._ro=ro;draw();
+};
+const renderStats=()=>{
+  const t1=addD(today,1),a4=addD(t1,-28),a8=addD(t1,-56);
+  const s4=inRange(log,a4,t1),s8=inRange(log,a8,a4),w4=inRange(swims,a4,t1),w8=inRange(swims,a8,a4);
+  let planned=0,doneP=0;
+  for(let k=0;k<28;k++){const d=addD(a4,k),p=PLAN[idx(d)];if(!p)continue;planned++;const key=ds(d);if(p==="S"?sessOn(key).length:swimOn(key).length)doneP++}
+  const pct=planned?Math.round(doneP/planned*100):0;
+  const km4=w4.reduce((a,x)=>a+x.total,0)/1000,km8=w8.reduce((a,x)=>a+x.total,0)/1000;
+  const pace=arr=>{const t=arr.filter(x=>x.min);return t.length?paceSec(t.reduce((a,x)=>a+x.total,0),t.reduce((a,x)=>a+x.min,0)):0};
+  const p4=pace(w4),p8=pace(w8);
+  const avgPush=arr=>arr.length?arr.reduce((a,e)=>a+pushTotal(e),0)/arr.length:0;
+  const ap4=avgPush(s4),ap8=avgPush(s8);
+  let streak=0;{let wk=monday(today);if(addD(wk,6)>=today)wk=addD(wk,-7);for(;;){let ok=true;for(let k=0;k<7;k++){const d=addD(wk,k),p=PLAN[k];if(!p)continue;const key=ds(d);if(!(p==="S"?sessOn(key).length:swimOn(key).length)){ok=false;break}}if(!ok)break;streak++;wk=addD(wk,-7);if(streak>104)break}}
+  $("verdict").textContent=!log.length&&!swims.length?"Your stats fill in as you log sessions":pct>=80?`On plan: ${doneP} of ${planned} sessions in the last 4 weeks`:`${doneP} of ${planned} planned sessions in the last 4 weeks`;
+  $("kpis").innerHTML=[
+    [`${pct}%`,"plan kept, last 4 weeks",`<em class="eq">${doneP}/${planned} sessions</em>`],
+    [`${km4.toFixed(1)} km`,"swum, last 4 weeks",chg(km4,km8,v=>v.toFixed(1)+" km")],
+    [fmtPace(p4),"avg pace /100 m",p4?chg(p4,p8,v=>Math.round(v)+" s",true):`<em class="eq">add swim times</em>`],
+    [ap4?Math.round(ap4):"–","push-ups per session",ap4?chg(ap4,ap8,v=>Math.round(v)+" reps"):`<em class="eq">no sessions yet</em>`],
+    [String(streak),streak===1?"full week in a row":"full weeks in a row",`<em class="eq">all 6 sessions done</em>`]
+  ].map(([b,s,e])=>`<div class="kpi"><b>${esc(b)}</b><span>${esc(s)}</span>${e}</div>`).join("");
+  const m0=monday(today);let g=`<span></span>${["M","T","W","T","F","S","S"].map(x=>`<span class="h">${x}</span>`).join("")}`;
+  for(let w=7;w>=0;w--){const ws=addD(m0,-7*w);g+=`<span class="w">${w===0?"This wk":short(ds(ws))}</span>`;
+    for(let k=0;k<7;k++){const d=addD(ws,k),key=ds(d),p=PLAN[k],s=sessOn(key).length>0,sw=swimOn(key).length>0,fut=d>today;
+      const c=s&&sw?"sw":s?"s":sw?"w":(p&&!fut?(p==="S"?"ps":"pw"):"");
+      g+=`<span class="cell ${c} ${fut?"fut":""}" title="${esc(DN[k]+" "+short(key))}"></span>`}}
+  $("grid8").innerHTML=g;
+  const pp=log.filter(e=>e.reps&&e.reps.push).slice(-12).map(e=>({d:e.date,v:pushTotal(e)}));
+  line($("figP"),pp,v=>String(Math.round(v)),false,"Log two strength sessions to see the trend");
+  const fp=pp.length>1?pp[pp.length-1].v-pp[0].v:0;
+  $("capP").textContent=pp.length>1?`${fp>=0?"+":""}${fp} reps since ${short(pp[0].d)}. Dashed line is your best session.`:"Total push-ups across the 3 rounds of each session.";
+  const sp=swims.filter(x=>x.min).sort((a,b)=>a.date.localeCompare(b.date)).slice(-12).map(x=>({d:x.date,v:paceSec(x.total,x.min)}));
+  line($("figS"),sp,fmtPace,true,"Log two swims with a time to see the trend");
+  $("capS").textContent=sp.length>1?`Higher on the chart is faster. ${sp[sp.length-1].v<sp[0].v?"Faster":"Slower"} than ${short(sp[0].d)} by ${Math.round(Math.abs(sp[sp.length-1].v-sp[0].v))} s per 100 m.`:"Average pace over the whole session, from distance and total time.";
+};
 
+/* ---------- views & events ---------- */
+const view=v=>{$("viewS").style.display=v==="S"?"":"none";$("viewW").style.display=v==="W"?"grid":"none";$("viewD").style.display=v==="D"?"grid":"none";$("tabS").setAttribute("aria-selected",v==="S");$("tabW").setAttribute("aria-selected",v==="W");$("tabD").setAttribute("aria-selected",v==="D");if(v==="D")renderStats()};
 $("tabS").addEventListener("click",()=>view("S"));
 $("tabW").addEventListener("click",()=>view("W"));
-$("week").addEventListener("click",e=>{const b=e.target.closest(".wd");if(!b)return;const p=b.dataset.p,k=+b.dataset.k;if(p==="W"){view("W");const d=monday(new Date());d.setDate(d.getDate()+k);$("swDate").value=ds(d)}else if(p==="S"){view("S");load(["mon","","wed","","fri"][k])}});
+$("tabD").addEventListener("click",()=>view("D"));
+$("prevW").addEventListener("click",()=>{weekStart=addD(weekStart,-7);renderWeek()});
+$("nextW").addEventListener("click",()=>{weekStart=addD(weekStart,7);renderWeek()});
+$("nowW").addEventListener("click",()=>{weekStart=monday(today);selectDay(ds(today))});
+$("week").addEventListener("click",e=>{const b=e.target.closest(".wd");if(b)selectDay(b.dataset.key)});
+let tx=null;$("week").addEventListener("touchstart",e=>{tx=e.touches[0].clientX},{passive:true});
+$("week").addEventListener("touchend",e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;tx=null;if(Math.abs(dx)>60){weekStart=addD(weekStart,dx<0?7:-7);renderWeek()}},{passive:true});
 $("sday").addEventListener("click",e=>{const b=e.target.closest("button");if(b)load(b.dataset.d)});
 $("next").addEventListener("click",()=>go(1));
 $("back").addEventListener("click",()=>go(-1));
@@ -408,7 +575,7 @@ $("timerBtn").addEventListener("click",startT);
 $("minus").addEventListener("click",()=>{$("reps").value=Math.max(0,(parseInt($("reps").value,10)||0)-1)});
 $("plus").addEventListener("click",()=>{$("reps").value=Math.min(99,(parseInt($("reps").value,10)||0)+1)});
 $("again").addEventListener("click",()=>{i=0;reps={};show()});
-$("clear").addEventListener("click",e=>{const b=e.currentTarget;if(b.dataset.sure){log=[];store.set("swimLog",log);renderHist();renderWeek();show();b.textContent="Clear strength log on this device";delete b.dataset.sure}else{b.dataset.sure=1;b.textContent="Tap again to delete all strength entries"}});
+$("clear").addEventListener("click",e=>{const b=e.currentTarget;if(b.dataset.sure){log=[];store.set("swimLog",log);renderHist();renderWeek();renderDay();show();b.textContent="Clear strength log on this device";delete b.dataset.sure}else{b.dataset.sure=1;b.textContent="Tap again to delete all strength entries"}});
 $("tplA").addEventListener("click",()=>setTpl("A"));
 $("tplB").addEventListener("click",()=>setTpl("B"));
 $("lanes").addEventListener("input",e=>{const k=e.target.dataset.k;if(k!==undefined){sets[+k].m=Math.max(0,parseInt(e.target.value,10)||0);renderTotals()}});
@@ -416,25 +583,27 @@ $("lanes").addEventListener("click",e=>{const x=e.target.closest("[data-x]");if(
 $("addrow").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(b){sets.push({k:b.dataset.add,m:b.dataset.add==="kick"?200:100});renderLanes()}});
 $("feel").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){feel=+b.dataset.f;renderFeel()}});
 $("swTime").addEventListener("input",renderTotals);
+$("swDate").addEventListener("change",()=>{if($("swDate").value){selDate=$("swDate").value;weekStart=monday(pd(selDate));renderWeek();renderDay();renderSwimHist()}});
 $("swimForm").addEventListener("submit",e=>{
   e.preventDefault();
   const t=total();if(!t){$("swMsg").textContent="Add at least one set.";return}
-  const min=parseFloat($("swTime").value)||0;
-  swims.push({id:String(Date.now()),date:$("swDate").value||ds(),total:t,min,feel,tpl,sets:sets.map(s=>({k:s.k,m:+s.m})),note:$("swNote").value.trim()});
+  const min=parseFloat($("swTime").value)||0,date=$("swDate").value||ds(today);
+  swims.push({id:String(Date.now()),date,total:t,min,feel,sets:sets.map(s=>({k:s.k,m:+s.m})),note:$("swNote").value.trim()});
   store.set("swimSessions",swims);
-  $("swMsg").textContent=`Saved: ${t} m${min?", "+paceTxt(t,min):""}.`;
-  $("swNote").value="";$("swTime").value="";renderTotals();renderSwimStats();renderSwimHist();renderWeek();
+  const d=pd(date);
+  $("swMsg").textContent=`Saved for ${DN[idx(d)]} ${d.getDate()} ${MON[d.getMonth()]}: ${t} m${min?", "+paceTxt(t,min):""}.`;
+  $("swNote").value="";$("swTime").value="";renderTotals();renderSwimHist();renderWeek();renderDay();renderStats();
 });
-$("swHist").addEventListener("click",e=>{const b=e.target.closest(".del");if(!b)return;if(b.dataset.sure){swims=swims.filter(x=>x.id!==b.dataset.id);store.set("swimSessions",swims);renderSwimStats();renderSwimHist();renderWeek()}else{b.dataset.sure=1;b.textContent="Delete?"}});
+$("swHist").addEventListener("click",e=>{const b=e.target.closest(".del");if(!b)return;if(b.dataset.sure){swims=swims.filter(x=>x.id!==b.dataset.id);store.set("swimSessions",swims);renderSwimHist();renderWeek();renderDay();renderStats()}else{b.dataset.sure=1;b.textContent="Delete?"}});
 $("bkExport").addEventListener("click",async()=>{const t=JSON.stringify({v:1,swimLog:log,swimSessions:swims});$("bkText").value=t;try{await navigator.clipboard.writeText(t);$("bkMsg").textContent="Backup copied. Paste it into a note to keep it."}catch(e){$("bkText").select();$("bkMsg").textContent="Select the text above and copy it."}});
-$("bkImport").addEventListener("click",()=>{try{const d=JSON.parse($("bkText").value);if(!Array.isArray(d.swimLog)||!Array.isArray(d.swimSessions))throw 0;const seenS=new Set(log.map(e=>e.date+e.day)),seenW=new Set(swims.map(e=>e.id));d.swimLog.forEach(e=>{if(e&&typeof e.date==="string"&&e.reps&&!seenS.has(e.date+e.day))log.push(e)});d.swimSessions.forEach(e=>{if(e&&typeof e.date==="string"&&typeof e.total==="number"&&!seenW.has(e.id))swims.push(e)});log.sort((a,b)=>a.date.localeCompare(b.date));store.set("swimLog",log);store.set("swimSessions",swims);renderHist();renderSwimStats();renderSwimHist();renderWeek();$("bkMsg").textContent="Restored and merged."}catch(e){$("bkMsg").textContent="That doesn't look like a Swim Build backup."}});
-if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+$("bkImport").addEventListener("click",()=>{try{const d=JSON.parse($("bkText").value);if(!Array.isArray(d.swimLog)||!Array.isArray(d.swimSessions))throw 0;const seenS=new Set(log.map(e=>e.date+e.day)),seenW=new Set(swims.map(e=>e.id));d.swimLog.forEach(e=>{if(e&&typeof e.date==="string"&&e.reps&&!seenS.has(e.date+e.day))log.push(e)});d.swimSessions.forEach(e=>{if(e&&typeof e.date==="string"&&typeof e.total==="number"&&!seenW.has(e.id))swims.push(e)});log.sort((a,b)=>a.date.localeCompare(b.date));store.set("swimLog",log);store.set("swimSessions",swims);renderHist();renderSwimHist();renderWeek();renderDay();renderStats();$("bkMsg").textContent="Restored and merged."}catch(e){$("bkMsg").textContent="That doesn't look like a Swim Build backup."}});
 setInterval(()=>{if(steps&&i<steps.length){save();store.set("swimCur",{v:2,day,date:ds(),i,reps})}},3000);
+if("serviceWorker" in navigator&&/github\.io$/.test(location.hostname)){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 
-$("swDate").value=ds();
-setTpl("A");renderFeel();renderSwimStats();renderSwimHist();
-renderWeek();load(day);renderHist();
-view([2,4,0].includes(wd)?"W":"S");
+$("swDate").value=selDate;
+setTpl("A");renderFeel();renderSwimHist();renderHist();
+load(day);renderWeek();renderDay();renderStats();
+const p0=PLAN[idx(today)];view(p0==="W"?"W":"S");
 }
 </script>
 </body>
