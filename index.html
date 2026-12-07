@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Swim Build">
+<meta name="theme-color" content="#0a63c9">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>Swim Build Workout</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, energetic morning coach
+   IDEA a pool deck: lane signage numbers, lane-rope stripes, tiled blue
+   PICTURE the live step card for strength days; the lane-by-lane set sheet for swim days
+   COLOUR pool blue ground band, white tiles, lane-rope red accent; deep night water in dark
+   TYPE Barlow Condensed 800 for signage + Barlow
+   LAYOUT phone: header with week strip, mode tabs, card, then lists; desktop: card left, lists right */
+:root{color-scheme:light dark;--bg:light-dark(#f4f8fc,#05131f);--card:light-dark(#ffffff,#0b2236);--ink:light-dark(#0b1a2a,#e8f1fa);--mute:light-dark(#4d6075,#93a9bf);--pool:light-dark(#0a63c9,#3f95ec);--deep:light-dark(#063d82,#0a2c52);--rope:#e63946;--line:light-dark(#d5e2ef,#183754);--ok:light-dark(#0a8a5a,#3ccf8e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Barlow,system-ui,sans-serif;overflow-x:clip;padding-bottom:env(safe-area-inset-bottom)}
+h1,h2,h3{font-family:"Barlow Condensed",Barlow,sans-serif;letter-spacing:-.01em;line-height:1.05;margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--rope);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--pool);color:#fff;padding:calc(14px + env(safe-area-inset-top)) max(16px,4vw) 0}
+.top h1{font-size:clamp(32px,7vw,44px);font-weight:800}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sub{opacity:.92;font-size:15px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:14px 0 12px}
+.wd{min-height:58px;border:0;border-radius:10px;background:rgba(255,255,255,.14);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:4px 0;line-height:1.1}
+.wd b{font:700 18px "Barlow Condensed",sans-serif}
+.wd small{font-size:12px;opacity:.9}
+.wd.today{outline:2px solid #fff;outline-offset:-2px}
+.wd.done{background:#fff;color:var(--deep)}
+.wd.done small{color:var(--ok);opacity:1;font-weight:600}
+.wd.rest{opacity:.55}
+.tabs{display:flex;gap:8px}
+.tab{flex:1;min-height:48px;border:0;border-radius:10px 10px 0 0;background:rgba(255,255,255,.16);color:#fff;font:700 20px "Barlow Condensed",sans-serif}
+.tab[aria-selected=true]{background:var(--bg);color:var(--ink)}
+.rope{height:8px;background:repeating-linear-gradient(90deg,var(--rope) 0 18px,#fff 18px 36px)}
+</style>
+<header class="top">
+  <div class="row">
+    <h1>Swim build</h1>
+    <div class="sub" id="weekInfo">Strength Mon · Wed · Fri, swim Tue · Thu · Sun</div>
+  </div>
+  <div class="week" id="week" aria-label="This week"></div>
+  <div class="tabs" role="tablist">
+    <button class="tab" role="tab" id="tabS" aria-selected="true" type="button">Strength</button>
+    <button class="tab" role="tab" id="tabW" aria-selected="false" type="button">Swim</button>
+  </div>
+</header>
+<div class="rope" aria-hidden="true"></div>
+
+<style>
+.wrap{display:grid;gap:20px;padding:20px max(16px,4vw) 32px;max-width:1240px;margin:0 auto}
+@media(min-width:900px){.wrap{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start}.sticky{position:sticky;top:16px}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.seg{display:flex;gap:6px;padding:12px 16px 0}
+.seg button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;font-weight:600;font-size:15px}
+.seg button[aria-pressed=true]{background:var(--deep);border-color:var(--deep);color:#fff}
+.phase{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;margin-top:12px;background:var(--deep);color:#fff;font-size:15px}
+.phase b{font:700 18px "Barlow Condensed",sans-serif}
+.bar{height:6px;background:var(--line)}
+.bar i{display:block;height:100%;background:var(--rope);width:0;transition:width .3s}
+.stage{padding:18px 16px 8px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;align-items:center}
+.stage h2{font-size:clamp(34px,8vw,48px);font-weight:800;text-wrap:balance}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--pool);margin-bottom:4px}
+.cue{color:var(--mute);margin:8px 0 0}
+.ring{width:118px;height:118px;position:relative}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .num{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font:800 38px/1 "Barlow Condensed",sans-serif}
+.ring .num small{display:block;font:500 13px Barlow,sans-serif;color:var(--mute)}
+.log{padding:6px 16px 14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.log label{font-size:15px;color:var(--mute)}
+.step{display:flex;align-items:center;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.step button{width:44px;height:44px;border:0;background:transparent;font-size:22px}
+.step input{width:56px;height:44px;border:0;text-align:center;font:700 22px "Barlow Condensed",sans-serif;background:transparent}
+.last{font-size:14px;color:var(--mute)}
+.ctrl{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;padding:0 16px 16px}
+.btn{min-height:52px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-weight:600;padding:0 16px}
+.go{background:var(--rope);color:#fff;border:0;font:800 22px "Barlow Condensed",sans-serif}
+.go:active{transform:scale(.98)}
+.hint{margin:0 16px 16px;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--ok) 14%,transparent);font-size:15px;display:none}
+.hint.on{display:block}
+.done{padding:28px 16px;text-align:center;display:none}
+.done h2{font-size:44px;font-weight:800;color:var(--pool)}
+.done p{color:var(--mute)}
+</style>
+<main class="wrap" id="viewS">
+<section class="card sticky" aria-live="polite">
+  <div class="seg" id="sday" role="group" aria-label="Strength day"></div>
+  <div class="phase"><b id="phase">Warm-up</b><span id="count">Step 1 of 17</span></div>
+  <div class="bar"><i id="prog"></i></div>
+  <div id="live">
+    <div class="stage">
+      <div>
+        <span class="tag" id="target">2 min</span>
+        <h2 id="name">Warm-up</h2>
+        <p class="cue" id="cue"></p>
+      </div>
+      <div class="ring" aria-hidden="true">
+        <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" fill="none" stroke="var(--line)" stroke-width="10"/><circle id="arc" cx="60" cy="60" r="52" fill="none" stroke="var(--rope)" stroke-width="10" stroke-linecap="round" stroke-dasharray="326.7" stroke-dashoffset="0"/></svg>
+        <div class="num" id="big">2:00</div>
+      </div>
+    </div>
+    <div class="log" id="logRow">
+      <label for="reps">Reps done</label>
+      <div class="step"><button type="button" id="minus" aria-label="One less">−</button><input id="reps" type="number" inputmode="numeric" min="0" max="99" value="12"><button type="button" id="plus" aria-label="One more">+</button></div>
+      <span class="last" id="lastTime"></span>
+    </div>
+    <p class="hint" id="hint"></p>
+    <div class="ctrl">
+      <button class="btn" type="button" id="back" aria-label="Previous step">Back</button>
+      <button class="btn go" type="button" id="next">Done, next</button>
+      <button class="btn" type="button" id="timerBtn">Start</button>
+    </div>
+  </div>
+  <div class="done" id="done">
+    <h2>Session logged</h2>
+    <p id="doneTxt">Nice work. Off to uni.</p>
+    <button class="btn go" type="button" id="again" style="padding:0 28px">Restart session</button>
+  </div>
+</section>
+
+<style>
+.side{display:grid;gap:20px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px}
+.panel h3{font-size:26px;font-weight:700;margin-bottom:10px}
+.list{list-style:none;margin:0;padding:0}
+.list li{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:9px 4px;border-top:1px solid var(--line)}
+.list li:first-child{border-top:0}
+.list .n{font:700 18px "Barlow Condensed",sans-serif;color:var(--pool)}
+.list .t{white-space:nowrap;color:var(--mute);font-size:15px}
+.list li.cur{background:color-mix(in srgb,var(--pool) 10%,transparent);border-radius:8px}
+.list li.ok .n{color:var(--ok)}
+.list small{display:block;color:var(--mute);font-size:14px}
+.notes p{margin:0 0 10px}
+.notes b{color:var(--pool)}
+.scroll{overflow-x:auto}
+.hist{width:100%;border-collapse:collapse;font-size:15px}
+.hist th,.hist td{text-align:right;padding:6px 4px;border-top:1px solid var(--line);white-space:nowrap}
+.hist th:first-child,.hist td:first-child{text-align:left}
+.hist th{font-weight:600;color:var(--mute);border-top:0}
+.empty{color:var(--mute);margin:0}
+.reset{margin-top:12px;background:none;border:0;color:var(--mute);text-decoration:underline;padding:8px 0;min-height:44px}
+</style>
+<aside class="side">
+  <section class="panel">
+    <h3 id="planTitle">Today's session</h3>
+    <ol class="list" id="list"></ol>
+  </section>
+  <section class="panel">
+    <h3>Strength log</h3>
+    <div class="scroll" id="hist"></div>
+    <button class="reset" type="button" id="clear">Clear strength log on this device</button>
+  </section>
+  <section class="panel notes">
+    <h3>Rules of the lane</h3>
+    <p><b>Back-friendly:</b> bird dogs instead of cat-cow, dead bugs instead of reverse crunches, and a neutral back everywhere. No forced end-range bending.</p>
+    <p><b>Effort:</b> stop every set 1–2 reps before failure. This should wake you up, not drain you.</p>
+    <p><b>Level up</b> when all 3 rounds hit 15 clean reps: raise your feet higher for push-ups (only while your lower back stays flat), keep your body straighter for rows, hold the top of the bridge for 3 s.</p>
+    <p><b>Paddle days:</b> don't do this right before a paddle swim. Do it after, or on a non-swim morning.</p>
+    <p><b>Shoulders:</b> never skip the finisher. If a shoulder or your back pinches, stop that exercise for the day.</p>
+  </section>
+</aside>
+</main>
+
+<style>
+#viewW{display:none}
+.sheet{padding:16px}
+.sheet h2{font-size:clamp(32px,7vw,44px);font-weight:800}
+.big{display:flex;gap:18px;flex-wrap:wrap;align-items:baseline;margin:6px 0 4px}
+.big b{font:800 clamp(44px,11vw,64px)/1 "Barlow Condensed",sans-serif;color:var(--pool)}
+.big span{color:var(--mute);font-size:15px}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0}
+.fld label{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}
+.fld input,.fld textarea{width:100%;min-height:44px;border:1px solid var(--line);border-radius:10px;background:transparent;padding:8px 10px;font-size:16px}
+.fld textarea{min-height:64px;resize:vertical}
+.full{grid-column:1/-1}
+.lanes{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.lanes li{display:grid;grid-template-columns:10px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.lanes .sw{width:10px;align-self:stretch;border-radius:4px}
+.lanes .lb{font-weight:600}
+.lanes .lb small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.lanes input{width:76px;min-height:44px;border:1px solid var(--line);border-radius:10px;background:transparent;text-align:right;padding:0 8px;font:700 20px "Barlow Condensed",sans-serif}
+.lanes .x{width:44px;height:44px;border:0;background:transparent;color:var(--mute);font-size:20px}
+.addrow{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.addrow button{min-height:44px;border-radius:999px;border:1px solid var(--line);background:transparent;padding:0 14px;font-size:15px}
+.feel{display:flex;gap:6px}
+.feel button{flex:1;min-height:44px;border-radius:10px;border:1px solid var(--line);background:transparent;font:700 18px "Barlow Condensed",sans-serif}
+.feel button[aria-pressed=true]{background:var(--pool);border-color:var(--pool);color:#fff}
+.msg{color:var(--ok);font-weight:600;min-height:24px;margin:8px 0 0}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.stat{border:1px solid var(--line);border-radius:12px;padding:10px}
+.stat b{display:block;font:800 28px/1.1 "Barlow Condensed",sans-serif;white-space:nowrap}
+.stat span{font-size:13px;color:var(--mute)}
+.bars{display:grid;gap:6px;margin:4px 0 14px}
+.brow{display:grid;grid-template-columns:4.6em minmax(0,1fr) 4.2em;gap:8px;align-items:center;font-size:14px}
+.brow i{display:block;height:14px;border-radius:7px;background:var(--pool)}
+.brow em{font-style:normal;text-align:right;white-space:nowrap;color:var(--mute)}
+.del{background:none;border:0;color:var(--mute);min-height:44px;min-width:44px}
+</style>
+<main class="wrap" id="viewW">
+<section class="card sticky">
+  <form class="sheet" id="swimForm" autocomplete="off">
+    <h2>Log a swim</h2>
+    <div class="big"><b id="swTotal">2000 m</b><span id="swPace">enter your time for pace per 100 m</span></div>
+    <div class="seg" style="padding:8px 0 0" role="group" aria-label="Session template">
+      <button type="button" id="tplA" aria-pressed="true">Breast finish</button>
+      <button type="button" id="tplB" aria-pressed="false">Kick before last crawl</button>
+    </div>
+    <div class="fields">
+      <div class="fld"><label for="swDate">Date</label><input id="swDate" type="date"></div>
+      <div class="fld"><label for="swTime">Total time (min)</label><input id="swTime" type="number" inputmode="decimal" min="0" step="1" placeholder="e.g. 50"></div>
+    </div>
+    <ol class="lanes" id="lanes"></ol>
+    <div class="addrow" id="addrow" aria-label="Add a set"></div>
+    <div class="fields">
+      <div class="fld full"><label>How did it feel? (1 easy, 5 all-out)</label><div class="feel" id="feel"></div></div>
+      <div class="fld full"><label for="swNote">Notes</label><textarea id="swNote" placeholder="Shoulders with paddles, technique, how the back felt"></textarea></div>
+    </div>
+    <button class="btn go" type="submit" style="width:100%" id="swSave">Save swim</button>
+    <p class="msg" id="swMsg" role="status"></p>
+  </form>
+</section>
+<aside class="side">
+  <section class="panel">
+    <h3>Swim totals</h3>
+    <div class="stats" id="stats"></div>
+    <div class="bars" id="bars"></div>
+  </section>
+  <section class="panel">
+    <h3>Swim log</h3>
+    <div class="scroll" id="swHist"></div>
+  </section>
+  <section class="panel">
+    <h3>Backup</h3>
+    <p class="empty" style="margin-bottom:10px">Both logs live on this phone only. Copy a backup now and then, or paste one here to restore it.</p>
+    <div class="seg" style="padding:0"><button type="button" id="bkExport">Copy backup</button><button type="button" id="bkImport">Restore from text</button></div>
+    <div class="fld" style="margin-top:10px"><label for="bkText">Backup text</label><textarea id="bkText" placeholder="Backup appears here, or paste one to restore"></textarea></div>
+    <p class="msg" id="bkMsg" role="status"></p>
+  </section>
+</aside>
+</main>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const ds=(t=new Date())=>`${t.getFullYear()}-${String(t.getMonth()+1).padStart(2,"0")}-${String(t.getDate()).padStart(2,"0")}`;
+const pd=s=>{const [y,m,d]=s.split("-").map(Number);return new Date(y,m-1,d)};
+const monday=t=>{const x=new Date(t);x.setHours(0,0,0,0);x.setDate(x.getDate()-((x.getDay()+6)%7));return x};
+const short=s=>s.slice(8,10)+"."+s.slice(5,7);
+
+/* ---------- strength ---------- */
+const PUSH={mon:["Push-ups","Standard. Brace your core so the lower back never sags; chest to a fist's height off the floor."],wed:["Decline push-ups","Feet on the bed, hands on the floor. Squeeze glutes and abs to keep the back neutral."],fri:["Slow push-ups","3 seconds down, 1 second up. Body stays in one straight line."]};
+const SD=[["mon","Mon"],["wed","Wed"],["fri","Fri"]];
+const build=d=>{
+  const s=[{id:"warm",ph:"Warm-up",name:"Warm-up",type:"time",sec:120,cue:"20 arm circles, 5 bird dogs per side (back stays still), 10 scapular push-ups, 10 squats."}];
+  for(let r=1;r<=3;r++){
+    const ph=`Round ${r} of 3`;
+    s.push({id:"push",ph,r,name:PUSH[d][0],type:"reps",lo:8,hi:15,cue:PUSH[d][1]});
+    s.push({id:"row",ph,r,name:"Wide table rows",type:"reps",lo:10,hi:12,cue:"Under a sturdy table, elbows out 45–60°, pull to lower chest, squeeze shoulder blades 1 s."});
+    s.push({id:"bridge",ph,r,name:"Single-leg glute bridge",type:"reps",lo:10,hi:12,side:1,cue:"Each side. Stop when hips line up with your body; squeeze the glute, don't arch the back."});
+    s.push({id:"deadbug",ph,r,name:"Dead bugs",type:"reps",lo:8,hi:8,side:1,cue:"Lower back pressed flat into the floor. Slowly extend opposite arm and leg, breathe out."});
+    s.push({id:"plank",ph,r,name:"Side plank + leg lift",type:"time",sec:50,cue:"25 s per side, slow top-leg lifts, body in one line. Switch sides at the beep."});
+    if(r<3)s.push({id:"rest",ph,name:"Rest",type:"time",sec:40,auto:1,cue:"Shake out, breathe. Next round starts automatically."});
+  }
+  s.push({id:"ytw",ph:"Finisher",name:"Prone Y-T-W raises",type:"reps",lo:5,hi:5,cue:"Face down, thumbs up. 5 Y, 5 T, 5 W. Lift arms only, the back stays relaxed."});
+  s.push({id:"er",ph:"Finisher",name:"Side-lying external rotations",type:"reps",lo:12,hi:12,side:1,cue:"Elbow pinned at 90° to your waist, rotate forearm up. A filled water bottle works."});
+  return s;
+};
+const wd=new Date().getDay();
+let day=wd===3||wd===2?"wed":wd===5||wd===4?"fri":"mon";
+let steps,i=0,reps={},left=0,tick=null,actx=null;
+let log=store.get("swimLog",[]);
+let swims=store.get("swimSessions",[]);
+const lastFor=id=>{for(let k=log.length-1;k>=0;k--){const e=log[k];if(e.reps&&e.reps[id])return e}return null};
+const rng=s=>s.lo===s.hi?String(s.lo):s.lo+"–"+s.hi;
+
+const renderWeek=()=>{
+  const m=monday(new Date()),today=ds();
+  const plan=["S","W","S","W","S","","W"],nm=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"];
+  let doneS=0,doneW=0;
+  $("week").innerHTML=nm.map((n,k)=>{
+    const d=new Date(m);d.setDate(m.getDate()+k);const key=ds(d);
+    const isS=log.some(e=>e.date===key),isW=swims.some(e=>e.date===key);
+    if(isS)doneS++;if(isW)doneW++;
+    const p=plan[k],dn=(p==="S"&&isS)||(p==="W"&&isW)||(!p&&(isS||isW));
+    const lab=dn?"✓ "+(isW&&!isS?"swim":"done"):p==="S"?"strength":p==="W"?"swim":"rest";
+    return `<button type="button" class="wd ${key===today?"today":""} ${dn?"done":""} ${!p&&!dn?"rest":""}" data-p="${p}" data-k="${k}" aria-label="${n} ${lab}"><b>${n}</b><small>${lab}</small></button>`;
+  }).join("");
+  $("weekInfo").textContent=`This week: ${Math.min(doneS,3)}/3 strength · ${Math.min(doneW,3)}/3 swims`;
+};
+const renderSeg=()=>{$("sday").innerHTML=SD.map(([k,l])=>`<button type="button" data-d="${k}" aria-pressed="${k===day}">${l} · ${esc(PUSH[k][0])}</button>`).join("")};
+const renderList=()=>{
+  $("planTitle").textContent=`${SD.find(d=>d[0]===day)[1]} session`;
+  $("list").innerHTML=steps.map((s,k)=>{const t=s.type==="time"?`${Math.floor(s.sec/60)}:${String(s.sec%60).padStart(2,"0")}`:`${rng(s)}${s.side?" /side":""}`;return `<li class="${k===i?"cur":""} ${k<i?"ok":""}"><span class="n">${k<i?"✓":k+1}</span><span>${esc(s.name)}<small>${esc(s.ph)}</small></span><span class="t">${t}</span></li>`}).join("");
+};
+const renderHist=()=>{
+  if(!log.length){$("hist").innerHTML='<p class="empty">Nothing logged yet. Finish a session and it shows up here with your reps per round.</p>';return}
+  const f=a=>a?a.join("/"):"–";
+  const rows=log.slice(-8).reverse().map(e=>`<tr><td>${esc(short(e.date))} ${esc(e.day)}</td><td>${esc(f(e.reps.push))}</td><td>${esc(f(e.reps.row))}</td><td>${esc(f(e.reps.bridge))}</td></tr>`).join("");
+  $("hist").innerHTML=`<table class="hist"><thead><tr><th>Date</th><th>Push</th><th>Rows</th><th>Bridge</th></tr></thead><tbody>${rows}</tbody></table>`;
+};
+const setArc=f=>{$("arc").style.strokeDashoffset=String(326.7*(1-f))};
+const stopT=()=>{clearInterval(tick);tick=null;$("timerBtn").textContent="Start"};
+const beep=()=>{try{if(actx){const o=actx.createOscillator(),g=actx.createGain();o.frequency.value=880;g.gain.value=.15;o.connect(g).connect(actx.destination);o.start();o.stop(actx.currentTime+.25)}}catch(e){}try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}};
+const showTime=s=>{const m=Math.floor(left/60),x=String(left%60).padStart(2,"0");const lab=s.id==="plank"?(left>s.sec/2?"left side":"right side"):"left";$("big").innerHTML=`${m}:${x}<small>${lab}</small>`;setArc(left/s.sec)};
+const startT=()=>{
+  const s=steps[i];if(!s||s.type!=="time")return;
+  if(tick){stopT();return}
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}
+  $("timerBtn").textContent="Pause";
+  tick=setInterval(()=>{left--;showTime(s);if(s.id==="plank"&&left===Math.floor(s.sec/2))beep();if(left<=0){stopT();beep();if(s.auto)go(1)}},1000);
+};
+const show=()=>{
+  stopT();
+  const s=steps[i];
+  $("live").style.display="";$("done").style.display="none";
+  $("phase").textContent=s.ph;$("count").textContent=`Step ${i+1} of ${steps.length}`;
+  $("prog").style.width=`${i/steps.length*100}%`;
+  $("name").textContent=s.name;$("cue").textContent=s.cue;
+  $("back").disabled=i===0;
+  if(s.type==="time"){
+    left=s.sec;$("target").textContent=s.id==="rest"?"Rest":`${s.sec} s`;showTime(s);
+    $("logRow").style.display="none";$("timerBtn").style.visibility="visible";$("hint").classList.remove("on");
+  }else{
+    const L=lastFor(s.id);
+    const v=(reps[s.id]&&reps[s.id][(s.r||1)-1])??(L?.reps[s.id]?.[(s.r||1)-1])??s.hi;
+    $("reps").value=v;$("target").textContent=`Target ${rng(s)}${s.side?" per side":""}`;
+    $("big").innerHTML=`${esc(rng(s))}<small>reps${s.side?"/side":""}</small>`;setArc(1);
+    $("logRow").style.display="";$("timerBtn").style.visibility="hidden";
+    $("lastTime").textContent=L?`Last ${short(L.date)}: ${L.reps[s.id].join(" / ")}`:"First time logging this";
+    const up=L&&L.reps[s.id].length===3&&L.reps[s.id].every(n=>n>=15)&&["push","row","bridge"].includes(s.id);
+    $("hint").textContent=up?"You hit 15+ on every round last time. Make it harder today (see Rules of the lane).":"";$("hint").classList.toggle("on",!!up);
+  }
+  $("next").textContent=i===steps.length-1?"Finish session":"Done, next";
+  renderList();
+  if(s.auto)startT();
+};
+const save=()=>{const s=steps[i];if(!s||s.type!=="reps")return;const a=reps[s.id]||(reps[s.id]=[]);a[(s.r||1)-1]=Math.max(0,Math.min(99,parseInt($("reps").value,10)||0))};
+const go=d=>{save();if(d>0&&i===steps.length-1){finish();return}i=Math.max(0,Math.min(steps.length-1,i+d));show()};
+const finish=()=>{
+  stopT();
+  log.push({date:ds(),day,reps});store.set("swimLog",log);store.set("swimCur",null);
+  $("prog").style.width="100%";$("live").style.display="none";$("done").style.display="block";
+  const p=reps.push?reps.push.reduce((a,b)=>a+b,0):0;
+  $("doneTxt").textContent=`${p} push-ups across 3 rounds. ${SD.find(x=>x[0]===day)[1]} done.`;
+  i=steps.length;renderList();renderWeek();renderHist();
+};
+const load=d=>{day=d;steps=build(d);const c=store.get("swimCur",null);if(c&&c.day===d&&c.date===ds()&&c.v===2){i=Math.min(c.i,steps.length-1);reps=c.reps||{}}else{i=0;reps={}}renderSeg();show()};
+
+/* ---------- swim ---------- */
+const ST={breast:["Breaststroke","#0a8a5a"],paddles:["Crawl with paddles","#e63946"],crawl:["Crawl","#0a63c9"],kick:["Kick with board","#f0a202"]};
+const TPL={A:[["breast",600],["paddles",600],["crawl",600],["breast",200]],B:[["breast",600],["paddles",600],["kick",200],["crawl",600]]};
+let sets=[],feel=3,tpl="A";
+const setTpl=t=>{tpl=t;sets=TPL[t].map(([k,m])=>({k,m}));$("tplA").setAttribute("aria-pressed",t==="A");$("tplB").setAttribute("aria-pressed",t==="B");renderLanes()};
+const total=()=>sets.reduce((a,s)=>a+(+s.m||0),0);
+const paceTxt=(m,min)=>{if(!m||!min)return"";const sec=min*60/(m/100);return `${Math.floor(sec/60)}:${String(Math.round(sec%60)).padStart(2,"0")} /100 m`};
+const renderTotals=()=>{const t=total(),mins=parseFloat($("swTime").value);$("swTotal").textContent=`${t} m`;$("swPace").textContent=paceTxt(t,mins)||"enter your time for pace per 100 m"};
+const renderLanes=()=>{
+  $("lanes").innerHTML=sets.map((s,k)=>`<li><span class="sw" style="background:${ST[s.k][1]}"></span><span class="lb">${esc(ST[s.k][0])}<small>Set ${k+1}</small></span><input type="number" inputmode="numeric" min="0" step="25" value="${esc(s.m)}" data-k="${k}" aria-label="${esc(ST[s.k][0])} metres"><button type="button" class="x" data-x="${k}" aria-label="Remove set">×</button></li>`).join("");
+  renderTotals();
+};
+const renderFeel=()=>{$("feel").innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-f="${n}" aria-pressed="${n===feel}">${n}</button>`).join("")};
+const renderSwimStats=()=>{
+  const m=monday(new Date());
+  const wk=[];for(let k=5;k>=0;k--){const s=new Date(m);s.setDate(m.getDate()-7*k);const e=new Date(s);e.setDate(s.getDate()+7);const tot=swims.filter(x=>{const d=pd(x.date);return d>=s&&d<e}).reduce((a,x)=>a+x.total,0);wk.push([s,tot])}
+  const thisW=wk[5][1],cnt=swims.filter(x=>pd(x.date)>=m).length;
+  const timed=swims.filter(x=>x.min).slice(-5);const avg=timed.length?paceTxt(timed.reduce((a,x)=>a+x.total,0),timed.reduce((a,x)=>a+x.min,0)):"–";
+  $("stats").innerHTML=`<div class="stat"><b>${(thisW/1000).toFixed(1)} km</b><span>this week</span></div><div class="stat"><b>${cnt}/3</b><span>swims this week</span></div><div class="stat"><b>${esc(avg.replace(" /100 m",""))}</b><span>avg pace /100 m</span></div>`;
+  const max=Math.max(6000,...wk.map(w=>w[1]));
+  $("bars").innerHTML=wk.map(([s,t],k)=>`<div class="brow"><span>${k===5?"This wk":short(ds(s))}</span><i style="width:${Math.max(t?2:0,t/max*100)}%;${k<5?"opacity:.55":""}"></i><em>${(t/1000).toFixed(1)} km</em></div>`).join("");
+};
+const renderSwimHist=()=>{
+  if(!swims.length){$("swHist").innerHTML='<p class="empty">No swims logged yet. Save your Tuesday, Thursday and Sunday sessions and they appear here.</p>';return}
+  const rows=swims.slice().sort((a,b)=>b.date.localeCompare(a.date)).slice(0,12).map(e=>`<tr><td>${esc(short(e.date))}</td><td>${esc(e.total)} m</td><td>${e.min?esc(e.min)+" min":"–"}</td><td>${esc(paceTxt(e.total,e.min).replace(" /100 m","")||"–")}</td><td>${esc(e.feel)}/5</td><td><button type="button" class="del" data-id="${esc(e.id)}" aria-label="Delete swim">×</button></td></tr>${e.note?`<tr><td colspan="6" style="text-align:left;white-space:normal;color:var(--mute);border-top:0;padding-top:0">${esc(e.note)}</td></tr>`:""}`).join("");
+  $("swHist").innerHTML=`<table class="hist"><thead><tr><th>Date</th><th>Dist</th><th>Time</th><th>Pace</th><th>Feel</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+};
+$("addrow").innerHTML=Object.entries(ST).map(([k,[n]])=>`<button type="button" data-add="${k}">+ ${esc(n)}</button>`).join("");
+
+/* ---------- views ---------- */
+const view=v=>{$("viewS").style.display=v==="S"?"":"none";$("viewW").style.display=v==="W"?"grid":"none";$("tabS").setAttribute("aria-selected",v==="S");$("tabW").setAttribute("aria-selected",v==="W");store.set("swimView",v)};
+
+$("tabS").addEventListener("click",()=>view("S"));
+$("tabW").addEventListener("click",()=>view("W"));
+$("week").addEventListener("click",e=>{const b=e.target.closest(".wd");if(!b)return;const p=b.dataset.p,k=+b.dataset.k;if(p==="W"){view("W");const d=monday(new Date());d.setDate(d.getDate()+k);$("swDate").value=ds(d)}else if(p==="S"){view("S");load(["mon","","wed","","fri"][k])}});
+$("sday").addEventListener("click",e=>{const b=e.target.closest("button");if(b)load(b.dataset.d)});
+$("next").addEventListener("click",()=>go(1));
+$("back").addEventListener("click",()=>go(-1));
+$("timerBtn").addEventListener("click",startT);
+$("minus").addEventListener("click",()=>{$("reps").value=Math.max(0,(parseInt($("reps").value,10)||0)-1)});
+$("plus").addEventListener("click",()=>{$("reps").value=Math.min(99,(parseInt($("reps").value,10)||0)+1)});
+$("again").addEventListener("click",()=>{i=0;reps={};show()});
+$("clear").addEventListener("click",e=>{const b=e.currentTarget;if(b.dataset.sure){log=[];store.set("swimLog",log);renderHist();renderWeek();show();b.textContent="Clear strength log on this device";delete b.dataset.sure}else{b.dataset.sure=1;b.textContent="Tap again to delete all strength entries"}});
+$("tplA").addEventListener("click",()=>setTpl("A"));
+$("tplB").addEventListener("click",()=>setTpl("B"));
+$("lanes").addEventListener("input",e=>{const k=e.target.dataset.k;if(k!==undefined){sets[+k].m=Math.max(0,parseInt(e.target.value,10)||0);renderTotals()}});
+$("lanes").addEventListener("click",e=>{const x=e.target.closest("[data-x]");if(x){sets.splice(+x.dataset.x,1);renderLanes()}});
+$("addrow").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(b){sets.push({k:b.dataset.add,m:b.dataset.add==="kick"?200:100});renderLanes()}});
+$("feel").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(b){feel=+b.dataset.f;renderFeel()}});
+$("swTime").addEventListener("input",renderTotals);
+$("swimForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const t=total();if(!t){$("swMsg").textContent="Add at least one set.";return}
+  const min=parseFloat($("swTime").value)||0;
+  swims.push({id:String(Date.now()),date:$("swDate").value||ds(),total:t,min,feel,tpl,sets:sets.map(s=>({k:s.k,m:+s.m})),note:$("swNote").value.trim()});
+  store.set("swimSessions",swims);
+  $("swMsg").textContent=`Saved: ${t} m${min?", "+paceTxt(t,min):""}.`;
+  $("swNote").value="";$("swTime").value="";renderTotals();renderSwimStats();renderSwimHist();renderWeek();
+});
+$("swHist").addEventListener("click",e=>{const b=e.target.closest(".del");if(!b)return;if(b.dataset.sure){swims=swims.filter(x=>x.id!==b.dataset.id);store.set("swimSessions",swims);renderSwimStats();renderSwimHist();renderWeek()}else{b.dataset.sure=1;b.textContent="Delete?"}});
+$("bkExport").addEventListener("click",async()=>{const t=JSON.stringify({v:1,swimLog:log,swimSessions:swims});$("bkText").value=t;try{await navigator.clipboard.writeText(t);$("bkMsg").textContent="Backup copied. Paste it into a note to keep it."}catch(e){$("bkText").select();$("bkMsg").textContent="Select the text above and copy it."}});
+$("bkImport").addEventListener("click",()=>{try{const d=JSON.parse($("bkText").value);if(!Array.isArray(d.swimLog)||!Array.isArray(d.swimSessions))throw 0;const seenS=new Set(log.map(e=>e.date+e.day)),seenW=new Set(swims.map(e=>e.id));d.swimLog.forEach(e=>{if(e&&typeof e.date==="string"&&e.reps&&!seenS.has(e.date+e.day))log.push(e)});d.swimSessions.forEach(e=>{if(e&&typeof e.date==="string"&&typeof e.total==="number"&&!seenW.has(e.id))swims.push(e)});log.sort((a,b)=>a.date.localeCompare(b.date));store.set("swimLog",log);store.set("swimSessions",swims);renderHist();renderSwimStats();renderSwimHist();renderWeek();$("bkMsg").textContent="Restored and merged."}catch(e){$("bkMsg").textContent="That doesn't look like a Swim Build backup."}});
+if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+setInterval(()=>{if(steps&&i<steps.length){save();store.set("swimCur",{v:2,day,date:ds(),i,reps})}},3000);
+
+$("swDate").value=ds();
+setTpl("A");renderFeel();renderSwimStats();renderSwimHist();
+renderWeek();load(day);renderHist();
+view([2,4,0].includes(wd)?"W":"S");
+}
+</script>
+</body>
+</html>
