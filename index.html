@@ -158,10 +158,10 @@ button:disabled{opacity:.4;cursor:default}
 .list li{cursor:pointer}
 .list li:hover{background:color-mix(in srgb,var(--pool) 6%,transparent);border-radius:8px}
 .list .i{width:26px;height:26px;border-radius:50%;border:1px solid var(--line);display:inline-grid;place-items:center;font:700 14px Barlow,sans-serif;color:var(--pool)}
-.sheet{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,20,40,.5)}
-.sheet[hidden]{display:none}
+.modal{position:fixed;inset:0;z-index:20;display:flex;align-items:flex-end;justify-content:center;background:rgba(3,20,40,.5)}
+.modal[hidden]{display:none}
 .sheetIn{background:var(--card);width:min(560px,100%);max-height:88svh;overflow:auto;border-radius:20px 20px 0 0;padding:0 0 calc(16px + env(safe-area-inset-bottom))}
-@media(min-width:700px){.sheet{align-items:center}.sheetIn{border-radius:20px}}
+@media(min-width:700px){.modal{align-items:center}.sheetIn{border-radius:20px}}
 .sheetIn .pict{border-radius:20px 20px 0 0}
 .shHead{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:14px 16px 6px}
 .shHead h3{font-size:30px;font-weight:800}
@@ -366,7 +366,7 @@ button:disabled{opacity:.4;cursor:default}
 </div>
 </main>
 
-<div class="sheet" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shT">
+<div class="modal" id="sheet" hidden role="dialog" aria-modal="true" aria-labelledby="shT">
   <div class="sheetIn">
     <div class="shHead"><h3 id="shT">Exercise</h3><button type="button" id="shClose" aria-label="Close">×</button></div>
     <div id="shBody"></div>
